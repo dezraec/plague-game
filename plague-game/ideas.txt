@@ -1,5 +1,65 @@
-How to win?
--
-How to loose?
--
-git test
+You are helping me build a 2D pixel-art game in Godot 4 using GDScript. Please read the whole spec first, then build it in the milestones listed at the end. After each milestone, stop, tell me how to run and test it, and wait for me to say "next" before continuing.
+
+## Concept
+"Plague Inc meets BitLife," with a light-hearted tone. The player is a named virus. Each turn the player is shown an event or evolution choice (usually pick one of three), and the world reacts: infection spreads across a stylized world map while a global cure effort advances. Every run ends in a game over (the cure always wins eventually). The goal is a high "legacy" score, saved to a local leaderboard. A typical run should last about 10 minutes (roughly 40-60 turns, each turn representing one month).
+
+Tone: silly and light-hearted despite the dark premise. Deaths are abstract (numbers, tombstone icons), never gory. Pixel art with a cute virus mascot, a scrolling news headline ticker with puns, and chiptune-style audio.
+
+## Technical requirements
+- Godot 4.x, GDScript only. Low base resolution (e.g., 480x270) with integer scaling and nearest-neighbor texture filtering for crisp pixels.
+- Keep game logic separate from UI so the simulation can be run headless later for balance testing.
+- Make content data-driven: events, upgrades, and regions are defined in JSON (or Godot Resources) files, not hardcoded.
+- Use a single seeded RandomNumberGenerator per run so runs are reproducible from a seed.
+- Use placeholder art (colored rectangles, simple shapes, default fonts) for now. Structure the project so I can drop in real pixel art and audio later.
+- Clean folder structure (scenes/, scripts/, data/, assets/), small focused scripts, and comments explaining each system.
+
+## World model
+- The world is a graph of about 20 regions (not individual people). Each region has: name, population, wealth (affects healthcare and resistance), climate band (tropical, arid, temperate, cold), connections to other regions (land, air, sea), and current infected, dead, and awareness values.
+- Each turn, infection in a region changes using a simple SIR-style model, then spreads along connections based on connection type and the virus's transmission traits.
+- Wealthier regions resist more. Later regions should be harder to crack than earlier ones, so reaching global spread is rare.
+
+## Weather system (affects spread)
+- Each region has a baseline temperature and humidity set by its climate band, shifted by a seasonal cycle (turns are months, so the year has 12 phases, and northern and southern regions have opposite seasons).
+- Each turn, random weather events can overlay a region for 1-3 turns, such as heatwave, cold snap, monsoon, storm, drought, and clear skies.
+- The virus has climate affinities (heat tolerance, cold tolerance, humidity preference) that start at neutral and are shaped by upgrades.
+- Each region's transmission multiplier each turn is computed from how well current temperature and humidity match the virus's affinities (roughly 0.5x for bad conditions to 1.5x for ideal ones).
+- Weather also has side effects: storms disrupt travel (reducing spread along air and sea connections), and severe weather in a region slows that region's contribution to the cure effort.
+- Show current weather per region on the map with simple icons, and include weather in event text where fun ("The monsoon is basically a free ride").
+- Keep the weather logic in its own script so it is easy to tune.
+
+## Cure effort
+- A global cure progress bar (0-100%) advances every turn and never stops. Its speed increases with: how many people know about the virus (awareness), number of regions infected, and deaths.
+- Four cure phases: Detection, Research, Trials, Rollout. Each phase unlocks different countermeasure events (travel bans, hygiene campaigns, funding boosts).
+- Player tools can slow the cure with diminishing returns (the first delay is strong, later ones weak) so the cure always wins eventually.
+- Game over when cure progress hits 100%, or when there are no hosts left. Show a BitLife-style "cause of death" such as "Wiped out by a vaccine rollout."
+
+## Turn loop and events
+- Each turn: update weather, run infection and spread, advance the cure, then present an event card with 2-4 choices drawn from a weighted event deck.
+- Event cards are data: id, conditions, weight, text, and choices with stat effects.
+- Evolution picks (pick one of three) are offered at milestones. Most upgrades are pure gains, some are situational (specialist for a climate), and a few rare powerful ones have a downside (e.g., big spread boost but more detectable).
+- Evolution tiers (Hatchling, Pest, Plague, Apex) unlock at infection milestones, and the virus sprite changes per tier.
+- Include a headline ticker that generates a funny headline each turn based on game state.
+
+## Scoring (legacy score)
+- Points for: total infected, regions infected, lifespan (turns survived), and total killed. Lifespan acts as a multiplier on the others. Also give flat milestone bonuses (first continent, first 1M infected, etc.).
+- Weight them so no single stat dominates.
+- End screen shows a score breakdown, the cause of death, a funny epitaph title, and a "try again" button.
+- Save a local top-10 leaderboard to a file (virus name, score, cause of death, seed).
+
+## Meta-progression
+- Each run earns a currency based on legacy score. Between runs, the player can spend it on unlocks: origins (starting region and trait), pathogen types, new upgrade cards for the pool, and cosmetics.
+- Keep stat boosts small. Unlocks should mostly add variety, not raw power.
+- Save progress to a local file.
+
+## Milestones (build in this order, stop after each)
+1. Project setup, pixel-perfect display settings, and a main menu with start button.
+2. Region data and a placeholder map with clickable regions showing infected, dead, and weather.
+3. Turn system plus infection spread model plus the weather system, with a debug panel to step turns.
+4. Cure progress bar and cure phases.
+5. Event deck and choice UI with a handful of sample events and the headline ticker.
+6. Evolution picks, tiers, and upgrades, including climate-affinity upgrades.
+7. Scoring, game over screen, and local leaderboard.
+8. Meta-progression and unlock screen.
+9. Balance pass: add a headless simulation mode that runs many random-choice games and prints average run length and score so I can tune it.
+
+Please start with Milestone 1. Before writing code, briefly outline your planned folder structure and ask me if anything in the spec is unclear.
