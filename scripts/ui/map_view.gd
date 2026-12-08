@@ -137,11 +137,11 @@ func _draw() -> void:
 			WeatherSystem.icon_for(r, balance), maxf(2.0, 3.0 * _scale()))
 
 	# 5. labels.
-	for id in world.order:
+	for id: String in world.order:
 		var r: Region = world.regions[id]
 		var p := _to_screen(r.map_pos)
 		var rad := _radius(r.radius())
-		var is_focus := id == hover_id or id == selected_id
+		var is_focus: bool = id == hover_id or id == selected_id
 		var lcol: Color = UIKit.TEXT if is_focus else Color(0.72, 0.79, 0.89, 0.62 if r.is_hit() else 0.4)
 		var fsize: int = 12 if is_focus else 10
 		var tw := _font.get_string_size(r.display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x

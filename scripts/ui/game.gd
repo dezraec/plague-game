@@ -29,7 +29,7 @@ var lbl_card: Label
 var lbl_debug: Label
 var mascot: VirusMascot
 
-var choice_box: HBoxContainer
+var choice_box: VBoxContainer
 var card_panel: PanelContainer
 
 
