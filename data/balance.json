@@ -1,0 +1,75 @@
+{
+  "_comment": "Every number the player can feel lives here. Tune the game by editing this file, not the scripts.",
+
+  "base_contact_rate": 0.62,
+  "recovery_rate": 0.105,
+  "severity_death_rate": 0.055,
+  "spread_pressure": 0.30,
+  "connection_multipliers": { "land": 1.0, "sea": 0.55, "air": 0.8 },
+
+  "weather_chance": 0.22,
+  "weather_min_turns": 1,
+  "weather_max_turns": 3,
+  "weather_table": {
+    "clear":     { "weight": 34, "temp": 0.0,  "humidity": 0.00, "travel": 1.10, "cure": 1.05, "icon": "clear",   "label": "clear skies" },
+    "heatwave":  { "weight": 16, "temp": 9.0,  "humidity": -0.12, "travel": 1.00, "cure": 1.00, "icon": "heat",    "label": "a heatwave" },
+    "cold_snap": { "weight": 16, "temp": -9.0, "humidity": 0.04, "travel": 0.95, "cure": 1.00, "icon": "cold",    "label": "a cold snap" },
+    "monsoon":   { "weight": 14, "temp": -2.0, "humidity": 0.35, "travel": 0.85, "cure": 0.90, "icon": "rain",    "label": "the monsoon" },
+    "storm":     { "weight": 12, "temp": -1.5, "humidity": 0.15, "travel": 0.50, "cure": 0.70, "icon": "storm",   "label": "a storm" },
+    "drought":   { "weight": 8,  "temp": 4.0,  "humidity": -0.30, "travel": 1.00, "cure": 1.10, "icon": "drought", "label": "a drought" }
+  },
+
+  "climate_temperature": { "tropical": 27.0, "arid": 30.0, "temperate": 15.0, "cold": -3.0 },
+  "climate_humidity":    { "tropical": 0.82, "arid": 0.18, "temperate": 0.55, "cold": 0.42 },
+  "seasonal_swing": 11.0,
+  "seasonal_humidity_swing": 0.08,
+
+  "cure_base_rate": 0.9,
+  "cure_phase_names": ["Detection", "Research", "Trials", "Rollout"],
+  "cure_phase_mult": [0.85, 1.1, 1.4, 1.75],
+  "cure_phase_thresholds": [25.0, 50.0, 75.0],
+  "cure_awareness_weight": 1.4,
+  "cure_region_weight": 0.06,
+  "cure_death_weight": 9.0,
+  "cure_stealth_weight": 0.45,
+  "delay_decay": 0.62,
+
+  "awareness_growth": 0.8,
+  "awareness_infection_weight": 150.0,
+  "awareness_death_weight": 500.0,
+
+  "tier_names": ["Hatchling", "Pest", "Plague", "Apex"],
+  "tier_thresholds": [0.0, 25000.0, 5000000.0, 400000000.0],
+  "tier_infectivity_bonus": 0.03,
+
+  "upgrade_interval": 7,
+  "upgrade_offer_count": 3,
+
+  "score": {
+    "infected_per_million": 120.0,
+    "dead_per_million": 90.0,
+    "region_points": 900.0,
+    "lifespan_per_turn": 0.012,
+    "currency_divisor": 1000.0
+  },
+
+  "milestones": [
+    { "id": "first_region",      "name": "Patient Zero",      "points": 200,  "stat": "regions",  "threshold": 1 },
+    { "id": "three_regions",     "name": "Going Around",      "points": 400,  "stat": "regions",  "threshold": 3 },
+    { "id": "half_world",        "name": "Half the Map",      "points": 1500, "stat": "regions",  "threshold": 10 },
+    { "id": "full_map",          "name": "Everywhere At Once","points": 3000, "stat": "regions",  "threshold": 18 },
+    { "id": "million",           "name": "One Million Friends","points": 300, "stat": "infected", "threshold": 1000000 },
+    { "id": "hundred_million",   "name": "Big Number Energy", "points": 900,  "stat": "infected", "threshold": 100000000 },
+    { "id": "billion",           "name": "Billion With A B",  "points": 2500, "stat": "infected", "threshold": 1000000000 },
+    { "id": "survive_30",        "name": "Still Sneezing",    "points": 500,  "stat": "turn",     "threshold": 30 },
+    { "id": "survive_50",        "name": "Long Hauler",       "points": 1200, "stat": "turn",     "threshold": 50 }
+  ],
+
+  "causes_of_death": [
+    "Wiped out by a vaccine rollout.",
+    "Starved of hosts. Should have stayed in the bat.",
+    "Eradicated during a very smug press conference.",
+    "Out-competed by a colder, meaner variant of yourself.",
+    "Forgotten, briefly, then cured anyway."
+  ]
+}

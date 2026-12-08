@@ -1,0 +1,52 @@
+{
+  "_comment": "Origins and pathogens are starting configurations. cost 0 = unlocked from the start; everything else is bought in the Lab with currency earned from runs.",
+  "origins": [
+    {
+      "id": "bat_cave", "name": "Bat Cave", "start_region": "china", "cost": 0,
+      "desc": "Warm, crowded, and suspiciously close to a wet market.",
+      "effects": { "heat_tol": 0.10 }
+    },
+    {
+      "id": "permafrost", "name": "Permafrost", "start_region": "siberia", "cost": 60,
+      "desc": "Frozen for 30,000 years. Excellent listener.",
+      "effects": { "cold_tol": 0.15 }
+    },
+    {
+      "id": "cruise_ship", "name": "Cruise Ship", "start_region": "pacific_islands", "cost": 80,
+      "desc": "All-you-can-eat buffet, four thousand captive hosts.",
+      "effects": { "infectivity": 0.05 }
+    },
+    {
+      "id": "swamp_gas", "name": "Swamp Gas", "start_region": "west_africa", "cost": 90,
+      "desc": "Humid, forgotten, and absolutely full of mosquitoes.",
+      "effects": { "humidity_tol": 0.15 }
+    },
+    {
+      "id": "lab_sample", "name": "Lab Sample", "start_region": "west_europe", "cost": 120,
+      "desc": "Escaped in a centrifuge. Nobody noticed for six weeks.",
+      "effects": { "stealth": 0.12 }
+    }
+  ],
+  "pathogens": [
+    {
+      "id": "virus", "name": "Virus", "cost": 0,
+      "desc": "The classic. Sneezes efficiently. Takes criticism badly.",
+      "effects": { "infectivity": 0.04 }
+    },
+    {
+      "id": "bacteria", "name": "Bacteria", "cost": 70,
+      "desc": "Tougher, slower, oddly proud of itself.",
+      "effects": { "infectivity": -0.05, "severity": 0.12 }
+    },
+    {
+      "id": "fungus", "name": "Fungus", "cost": 100,
+      "desc": "Patient. Persistent. Slightly damp.",
+      "effects": { "humidity_tol": 0.20, "infectivity": -0.03 }
+    },
+    {
+      "id": "prion", "name": "Prion", "cost": 150,
+      "desc": "Not technically alive. Still giving it a go.",
+      "effects": { "stealth": 0.20, "infectivity": -0.08 }
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "_comment": "Event deck. Conditions gate an event; weight biases the draw. Effect keys understood by Run._apply_effects: infectivity, severity, stealth, heat_tol, cold_tol, humidity_tol, humidity_pref, cure_delay, awareness, infect_random, infect_origin, kill_random.",
+  "events": [
+    {
+      "id": "first_case_blog",
+      "weight": 30,
+      "conditions": { "max_turn": 4 },
+      "text": "A lifestyle blogger in {region} has posted about a 'weird little cough'. 14 likes so far.",
+      "choices": [
+        { "label": "Pay the blogger to delete it", "effects": { "cure_delay": 1.5, "stealth": 0.04 }, "result": "The post is gone. The cough is not." },
+        { "label": "Let it ride", "effects": { "infectivity": 0.03 }, "result": "Engagement is up. So are you." },
+        { "label": "Make the cough trendier", "effects": { "infectivity": 0.05, "awareness": 4.0 }, "result": "It's got a hashtag now. That's bad. Also good." }
+      ]
+    },
+    {
+      "id": "airport_sneeze",
+      "weight": 22,
+      "conditions": { "min_turn": 3, "min_regions": 1 },
+      "text": "A traveller in {region} sneezes directly onto a departures board. Three flights are boarding.",
+      "choices": [
+        { "label": "Board the cheap one", "effects": { "infect_random": 0.012 }, "result": "Middle seat, window of opportunity." },
+        { "label": "Go business class", "effects": { "infect_random": 0.03, "cure_delay": 2.0 }, "result": "Frequent flyer miles, frequent infections." },
+        { "label": "Stay in arrivals", "effects": { "infectivity": 0.02, "stealth": 0.03 }, "result": "Quiet, low-key, patient. Very you." }
+      ]
+    },
+    {
+      "id": "toilet_paper",
+      "weight": 18,
+      "conditions": { "min_regions": 2 },
+      "text": "Panic buying. Toilet paper has vanished in {region}, and nobody will say why.",
+      "choices": [
+        { "label": "Blame yourself (subtly)", "effects": { "awareness": 6.0, "infectivity": 0.03 }, "result": "The shelves are empty. So is the newsroom." },
+        { "label": "Sell artisanal toilet paper online", "effects": { "cure_delay": -1.0 }, "result": "You made money, but you also got traced." },
+        { "label": "Say nothing", "effects": { "stealth": 0.04 }, "result": "Nobody suspects the respiratory thing." }
+      ]
+    },
+    {
+      "id": "antivax_meme",
+      "weight": 16,
+      "conditions": { "min_turn": 5 },
+      "text": "A meme calling you 'basically a seasonal thing' is going viral. In a bad way. For humans.",
+      "choices": [
+        { "label": "Amplify it", "effects": { "infectivity": 0.04, "awareness": -3.0 }, "result": "Shares up 400%. Trust down 100%." },
+        { "label": "Leak a scary hospital photo", "effects": { "awareness": 9.0, "cure_delay": 2.0 }, "result": "Panic in the group chats. Funding in the labs." }
+      ]
+    },
+    {
+      "id": "wet_market_rumour",
+      "weight": 14,
+      "conditions": { "max_turn": 12 },
+      "text": "{region} has opened an investigation into 'the market thing'. They are looking at bats, penguins, and one very confused fish.",
+      "choices": [
+        { "label": "Point at the fish", "effects": { "cure_delay": 3.0, "stealth": 0.05 }, "result": "Investigators spend six weeks on aquaculture." },
+        { "label": "Delete the market", "effects": { "infect_random": 0.02, "awareness": 3.0 }, "result": "The market is closed. You had already left." },
+        { "label": "Fund a rival lab", "effects": { "cure_delay": 4.0 }, "result": "Two labs, one grant, zero progress." }
+      ]
+    },
+    {
+      "id": "celebrity_case",
+      "weight": 16,
+      "conditions": { "min_infected": 500000 },
+      "text": "A beloved actor in {region} has announced they caught 'something a bit like a cold but worse, honestly'. Their post has 3 million views.",
+      "choices": [
+        { "label": "Give them a mild sniffle", "effects": { "awareness": 8.0, "infectivity": 0.04 }, "result": "Merch, memes, and a global press conference." },
+        { "label": "Make it a tabloid nothing", "effects": { "cure_delay": 2.0, "stealth": 0.03 }, "result": "Their publicist gets to it first." }
+      ]
+    },
+    {
+      "id": "mask_mandate",
+      "weight": 20,
+      "conditions": { "min_awareness": 22.0 },
+      "text": "{region} has mandated masks. Everyone is wearing them over their chin, but still.",
+      "choices": [
+        { "label": "Respect the masks, work on surfaces", "effects": { "infectivity": 0.03, "stealth": 0.04 }, "result": "Doorknobs remain undefeated." },
+        { "label": "Masks are for people with plans", "effects": { "infectivity": 0.06, "awareness": 4.0 }, "result": "You ignore the mandate entirely." },
+        { "label": "Lobby to remove the mandate", "effects": { "infectivity": 0.04, "awareness": 6.0, "cure_delay": 1.0 }, "result": "Freedom, poorly understood." }
+      ]
+    },
+    {
+      "id": "lab_leak",
+      "weight": 14,
+      "conditions": { "phase": ["Research", "Trials"] },
+      "text": "A lab working on you has posted its genome online 'for transparency'. Rude.",
+      "choices": [
+        { "label": "Mutate the sequenced bits", "effects": { "cure_delay": 6.0, "infectivity": -0.02 }, "result": "The paper is retracted. The retraction is retracted." },
+        { "label": "Ignore it, keep spreading", "effects": { "infectivity": 0.04 }, "result": "They can read you, but they can't stop the mail." },
+        { "label": "Sue the lab", "effects": { "cure_delay": 4.0, "awareness": 3.0 }, "result": "You retained counsel. Legally ambiguous, but effective." }
+      ]
+    },
+    {
+      "id": "travel_ban",
+      "weight": 20,
+      "conditions": { "min_awareness": 35.0 },
+      "text": "Flights out of {region} are suspended. Somebody's cousin is driving instead, which is worse for everyone.",
+      "choices": [
+        { "label": "Take the road", "effects": { "infectivity": 0.03 }, "result": "Nine hours, four rest stops, one shared thermos." },
+        { "label": "Hide in cargo", "effects": { "infect_random": 0.018, "stealth": 0.05 }, "result": "No questions asked. No seats either." },
+        { "label": "Wait it out", "effects": { "cure_delay": 2.5, "stealth": 0.02 }, "result": "The ban is lifted eventually. Everything is lifted eventually." }
+      ]
+    },
+    {
+      "id": "funding_boost",
+      "weight": 16,
+      "conditions": { "phase": ["Detection", "Research"], "min_awareness": 15.0 },
+      "text": "A billionaire has pledged 'whatever it takes' to cure you. So far that means one very nice website.",
+      "choices": [
+        { "label": "Drown the site in traffic", "effects": { "cure_delay": 3.0, "awareness": 2.0 }, "result": "The website falls over. The billionaire posts about it." },
+        { "label": "Get a board seat", "effects": { "cure_delay": 5.0 }, "result": "You are now technically a philanthropist." },
+        { "label": "Let them cook", "effects": { "infectivity": 0.02 }, "result": "You keep spreading while they build slides." }
+      ]
+    },
+    {
+      "id": "vaccine_volunteers",
+      "weight": 18,
+      "conditions": { "phase": ["Trials"] },
+      "text": "{region} needs 30,000 volunteers for a vaccine trial. The queue is mostly people who want the free biscuit.",
+      "choices": [
+        { "label": "Infect the queue", "effects": { "infect_random": 0.02, "cure_delay": 4.0, "awareness": 5.0 }, "result": "The trial pauses. Nobody admits why." },
+        { "label": "Make side effects funny", "effects": { "cure_delay": 7.0, "stealth": 0.04 }, "result": "A participant grows a second eyebrow. Trial shelved." },
+        { "label": "Ignore the trial", "effects": { "infectivity": 0.03 }, "result": "You have better things to do than queue." }
+      ]
+    },
+    {
+      "id": "conspiracy_doc",
+      "weight": 12,
+      "conditions": { "min_awareness": 30.0 },
+      "text": "A three-hour documentary claims you were invented by an energy drink company.",
+      "choices": [
+        { "label": "Let it run", "effects": { "awareness": -5.0, "cure_delay": 2.0 }, "result": "Public trust: eroded. Your schedule: clear." },
+        { "label": "Sue for defamation", "effects": { "awareness": 5.0, "cure_delay": 2.0 }, "result": "Discovery reveals you. Also reveals the documentary was funded by an energy drink company." }
+      ]
+    },
+    {
+      "id": "host_supply_problem",
+      "weight": 14,
+      "conditions": { "min_infected": 2000000 },
+      "text": "Hospitals in {region} are running out of beds. Somebody has started a 'get well soon' group chat with 400 members.",
+      "choices": [
+        { "label": "Target the healthy ones", "effects": { "infectivity": 0.05 }, "result": "Recovery becomes a rumour." },
+        { "label": "Slow down, look harmless", "effects": { "severity": -0.04, "stealth": 0.06 }, "result": "Fewer deaths, more carriers. A fair trade." }
+      ]
+    },
+    {
+      "id": "border_closure",
+      "weight": 16,
+      "conditions": { "phase": ["Trials", "Rollout"], "min_regions": 6 },
+      "text": "Borders are closing. A diplomat has described the situation as 'concerning but manageable', which is diplomat for 'we are losing'.",
+      "choices": [
+        { "label": "Sneak through with aid shipments", "effects": { "infect_random": 0.015, "cure_delay": 3.0 }, "result": "Humanitarian corridors: very useful." },
+        { "label": "Focus on the regions we have", "effects": { "infectivity": 0.06 }, "result": "Consolidate. Mutate. Repeat." },
+        { "label": "Leak a fake variant report", "effects": { "cure_delay": 6.0, "awareness": 4.0 }, "result": "Two weeks of headlines about a variant that doesn't exist." }
+      ]
+    },
+    {
+      "id": "sunlight_cures",
+      "weight": 10,
+      "conditions": { "min_turn": 8 },
+      "text": "A TV doctor announces that sunlight kills you. It kills roughly 3% of you and all of your dignity.",
+      "choices": [
+        { "label": "Lean uv-resistant", "effects": { "heat_tol": 0.08, "infectivity": 0.02 }, "result": "Beach season becomes recruitment season." },
+        { "label": "Go nocturnal", "effects": { "stealth": 0.06, "infectivity": -0.01 }, "result": "Night shift, night spread." },
+        { "label": "Get that doctor a TV show", "effects": { "awareness": -6.0, "cure_delay": -1.0 }, "result": "He is now very famous and completely wrong." }
+      ]
+    },
+    {
+      "id": "heat_wave",
+      "weight": 12,
+      "conditions": { "min_regions": 3 },
+      "text": "A brutal heatwave is baking the temperate regions. People are indoors, windows shut, air conditioners humming.",
+      "choices": [
+        { "label": "Loving this weather", "effects": { "heat_tol": 0.12, "infectivity": 0.03 }, "result": "You were born for this. Literally." },
+        { "label": "Wait for autumn", "effects": { "cold_tol": 0.06, "stealth": 0.03 }, "result": "Patience is a virulence." }
+      ]
+    },
+    {
+      "id": "cold_snap_event",
+      "weight": 12,
+      "conditions": { "min_regions": 3 },
+      "text": "An unseasonal cold snap. Everyone is indoors, sneezing on each other, insisting they 'never get sick'.",
+      "choices": [
+        { "label": "Thrive in the dry air", "effects": { "cold_tol": 0.12, "infectivity": 0.03 }, "result": "Dry air, warm rooms, excellent company." },
+        { "label": "Bundle up", "effects": { "infectivity": 0.02, "stealth": 0.03 }, "result": "You are wearing three scarves. Nobody suspects." }
+      ]
+    },
+    {
+      "id": "sneeze_into_sun",
+      "weight": 10,
+      "conditions": { "min_turn": 6 },
+      "text": "A host sneezes directly into the sun. This is not how anything works, but it feels symbolic.",
+      "choices": [
+        { "label": "Gamble on the wind", "effects": {}, "gamble": { "chance": 0.5, "success": { "infect_random": 0.05 }, "fail": { "awareness": 8.0, "cure_delay": -2.0 }, "success_result": "The wind carried you somewhere expensive.", "fail_result": "Someone was filming. It has 4 million views." } },
+        { "label": "Play it safe", "effects": { "stealth": 0.04 }, "result": "Discretion is the better part of contagion." }
+      ]
+    },
+    {
+      "id": "cat_carrier",
+      "weight": 9,
+      "conditions": { "min_turn": 4 },
+      "text": "A cat in {region} has tested positive for you. It seems fine. It seems very fine, actually.",
+      "choices": [
+        { "label": "Become a cat person", "effects": { "infectivity": 0.05, "awareness": 3.0 }, "result": "Cats are excellent distribution networks." },
+        { "label": "Deny everything", "effects": { "stealth": 0.05 }, "result": "The cat gave a statement through its owner. It was denial." }
+      ]
+    },
+    {
+      "id": "reinfection_wave",
+      "weight": 12,
+      "conditions": { "min_infected": 10000000 },
+      "text": "Immunity was meant to be permanent. It has lasted roughly nine days.",
+      "choices": [
+        { "label": "Break immunity on purpose", "effects": { "infectivity": 0.07, "awareness": 5.0 }, "result": "Second time's the charm." },
+        { "label": "Stay polite and seasonal", "effects": { "stealth": 0.05, "severity": -0.02 }, "result": "Familiarity breeds content." }
+      ]
+    },
+    {
+      "id": "global_summit",
+      "weight": 14,
+      "conditions": { "phase": ["Rollout"] },
+      "text": "World leaders are meeting to coordinate the final rollout. The catering budget alone could have cured you in March.",
+      "choices": [
+        { "label": "Target the summit", "effects": { "infect_random": 0.01, "cure_delay": 5.0 }, "result": "A dozen leaders are now 'working from home'." },
+        { "label": "Sabotage the cold chain", "effects": { "cure_delay": 8.0, "awareness": 6.0 }, "result": "A freezer in {region} was left slightly ajar. Catastrophic." },
+        { "label": "Accept fate gracefully", "effects": { "infectivity": 0.05, "awareness": -4.0 }, "result": "You spend your final months spreading." }
+      ]
+    },
+    {
+      "id": "hospital_drain",
+      "weight": 12,
+      "conditions": { "min_awareness": 45.0 },
+      "text": "{region}'s health service has described the situation as 'a bit much'. Nurses are doing their best and deserve better.",
+      "choices": [
+        { "label": "Target the nurses' commute", "effects": { "infect_random": 0.02, "cure_delay": 4.0 }, "result": "The ward is understaffed. The bus is crowded." },
+        { "label": "Ease off in hospitals", "effects": { "severity": -0.03, "stealth": 0.05 }, "result": "You spare the people in scrubs. For now." }
+      ]
+    },
+    {
+      "id": "mutate_offer",
+      "weight": 10,
+      "conditions": { "min_tier": 1 },
+      "text": "You feel a twitch in your spike proteins. It could be a breakthrough or it could be nothing.",
+      "choices": [
+        { "label": "Push the mutation", "effects": {}, "gamble": { "chance": 0.65, "success": { "infectivity": 0.09 }, "fail": { "severity": 0.06, "awareness": 6.0 }, "success_result": "Spikier. Faster. Better dressed.", "fail_result": "You are now extremely noticeable and slightly worse at your job." } },
+        { "label": "Stay stable", "effects": { "stealth": 0.05 }, "result": "Stability is underrated by viruses and economists alike." }
+      ]
+    }
+  ]
+}

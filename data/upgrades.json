@@ -1,0 +1,108 @@
+{
+  "_comment": "Evolution picks. 'tier' is the minimum tier required for the card to appear. 'meta' = only in the pool once unlocked in the Lab. 'downside' text is cosmetic; the actual cost is in effects (usually negative stealth).",
+  "upgrades": [
+    {
+      "id": "spiky_bits", "name": "Spiky Bits", "tier": 0, "weight": 14, "rarity": "common",
+      "desc": "+0.06 infectivity. You are now, technically, prickly.",
+      "flavor": "Every virus needs a hobby.",
+      "effects": { "infectivity": 0.06 }
+    },
+    {
+      "id": "quiet_cough", "name": "Quiet Cough", "tier": 0, "weight": 12, "rarity": "common",
+      "desc": "+0.08 stealth. The cough is now 'a tickle'.",
+      "effects": { "stealth": 0.08 }
+    },
+    {
+      "id": "heat_shell", "name": "Heat Shell", "tier": 0, "weight": 11, "rarity": "common",
+      "desc": "+0.15 heat tolerance. Ideal temperature shifts warmer.",
+      "effects": { "heat_tol": 0.15 }
+    },
+    {
+      "id": "fur_coat", "name": "Fur Coat", "tier": 0, "weight": 11, "rarity": "common",
+      "desc": "+0.15 cold tolerance. Ideal temperature shifts colder.",
+      "effects": { "cold_tol": 0.15 }
+    },
+    {
+      "id": "humid_lungs", "name": "Humid Lungs", "tier": 0, "weight": 10, "rarity": "common",
+      "desc": "+0.2 humidity tolerance. Works in dry air too.",
+      "effects": { "humidity_tol": 0.20 }
+    },
+    {
+      "id": "aerosol", "name": "Aerosol Delivery", "tier": 0, "weight": 10, "rarity": "common",
+      "desc": "+0.05 infectivity, -0.03 stealth. Fine mists, big reach.",
+      "effects": { "infectivity": 0.05, "stealth": -0.03 }
+    },
+    {
+      "id": "slow_burn", "name": "Slow Burn", "tier": 1, "weight": 10, "rarity": "common",
+      "desc": "+0.1 stealth, -0.03 severity. Fewer funerals, more carriers.",
+      "effects": { "stealth": 0.10, "severity": -0.03 }
+    },
+    {
+      "id": "mosquito_express", "name": "Mosquito Express", "tier": 1, "weight": 10, "rarity": "common",
+      "desc": "+0.05 infectivity, +0.15 humidity tolerance.",
+      "effects": { "infectivity": 0.05, "humidity_tol": 0.15 }
+    },
+    {
+      "id": "symptom_roulette", "name": "Symptom Roulette", "tier": 1, "weight": 9, "rarity": "rare",
+      "desc": "+0.07 infectivity, +0.03 severity. Symptoms keep everyone guessing.",
+      "effects": { "infectivity": 0.07, "severity": 0.03 }
+    },
+    {
+      "id": "tropical_specialist", "name": "Tropical Specialist", "tier": 1, "weight": 8, "rarity": "rare",
+      "desc": "+0.3 heat tolerance, +0.2 humidity preference, -0.1 cold tolerance. Devastating in the tropics, useless on an iceberg.",
+      "effects": { "heat_tol": 0.30, "humidity_pref": 0.20, "cold_tol": -0.10 }
+    },
+    {
+      "id": "arctic_specialist", "name": "Arctic Specialist", "tier": 1, "weight": 8, "rarity": "rare",
+      "desc": "+0.3 cold tolerance, -0.1 heat tolerance. Thrives where nobody has a plan.",
+      "effects": { "cold_tol": 0.30, "heat_tol": -0.10 }
+    },
+    {
+      "id": "dry_air_master", "name": "Dry Air Master", "tier": 1, "weight": 7, "rarity": "rare",
+      "desc": "+0.25 humidity tolerance, -0.15 humidity preference. Deserts become a business plan.",
+      "effects": { "humidity_tol": 0.25, "humidity_pref": -0.15 }
+    },
+    {
+      "id": "gain_of_function", "name": "Gain Of Function", "tier": 2, "weight": 6, "rarity": "epic",
+      "desc": "+0.12 infectivity, +0.05 severity, -0.12 stealth. A big, obvious, wonderful leap.",
+      "downside": "Extremely detectable. The cure effort notices immediately.",
+      "effects": { "infectivity": 0.12, "severity": 0.05, "stealth": -0.12 }
+    },
+    {
+      "id": "apex_spread", "name": "Apex Spread", "tier": 2, "weight": 6, "rarity": "epic",
+      "desc": "+0.16 infectivity, -0.10 stealth. You are no longer deniable.",
+      "downside": "Awareness climbs much faster.",
+      "effects": { "infectivity": 0.16, "stealth": -0.10 }
+    },
+    {
+      "id": "immune_escape", "name": "Immune Escape", "tier": 2, "weight": 7, "rarity": "rare",
+      "desc": "+0.08 infectivity, +0.06 stealth. Reinfect everyone you already met.",
+      "effects": { "infectivity": 0.08, "stealth": 0.06 }
+    },
+    {
+      "id": "benign_then_not", "name": "Benign, Then Not", "tier": 2, "weight": 6, "rarity": "rare",
+      "desc": "-0.05 severity, +0.1 stealth. Spend a year being mild, then stop being mild.",
+      "effects": { "severity": -0.05, "stealth": 0.10 }
+    },
+    {
+      "id": "lab_escape", "name": "Lab Escape", "tier": 1, "weight": 8, "rarity": "rare", "meta": true,
+      "desc": "+0.09 infectivity, +0.05 stealth. Somebody's grant application is going to be very awkward.",
+      "effects": { "infectivity": 0.09, "stealth": 0.05 }
+    },
+    {
+      "id": "prion_weave", "name": "Prion Weave", "tier": 2, "weight": 7, "rarity": "epic", "meta": true,
+      "desc": "+0.22 stealth, +0.04 severity. Almost impossible to see coming.",
+      "effects": { "stealth": 0.22, "severity": 0.04 }
+    },
+    {
+      "id": "fungal_bloom", "name": "Fungal Bloom", "tier": 1, "weight": 8, "rarity": "rare", "meta": true,
+      "desc": "+0.18 humidity tolerance, +0.04 infectivity. Damp is your natural habitat.",
+      "effects": { "humidity_tol": 0.18, "infectivity": 0.04 }
+    },
+    {
+      "id": "perfect_balance", "name": "Perfect Balance", "tier": 3, "weight": 5, "rarity": "epic",
+      "desc": "+0.06 infectivity, +0.06 stealth, +0.06 severity. Everything, a little.",
+      "effects": { "infectivity": 0.06, "stealth": 0.06, "severity": 0.06 }
+    }
+  ]
+}

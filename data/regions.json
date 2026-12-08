@@ -1,0 +1,69 @@
+{
+  "_comment": "The world is a graph of regions, not people. map_x/map_y are in the 480x150 map view. hemisphere: 1 = northern, -1 = southern (drives opposite seasons).",
+  "map_width": 480,
+  "map_height": 150,
+  "regions": [
+    { "id": "nam_west", "name": "Pacific States", "population": 140000000, "wealth": 0.90, "climate": "temperate", "hemisphere": 1, "map_x": 62, "map_y": 44,
+      "connections": [ { "to": "nam_east", "type": "land" }, { "to": "central_america", "type": "land" }, { "to": "pacific_islands", "type": "air" }, { "to": "japan_koreas", "type": "sea" } ] },
+
+    { "id": "nam_east", "name": "Atlantic States", "population": 190000000, "wealth": 0.95, "climate": "temperate", "hemisphere": 1, "map_x": 118, "map_y": 38,
+      "connections": [ { "to": "nam_west", "type": "land" }, { "to": "central_america", "type": "land" }, { "to": "west_europe", "type": "air" } ] },
+
+    { "id": "central_america", "name": "Central America", "population": 60000000, "wealth": 0.45, "climate": "tropical", "hemisphere": 1, "map_x": 100, "map_y": 68,
+      "connections": [ { "to": "nam_west", "type": "land" }, { "to": "nam_east", "type": "land" }, { "to": "amazonia", "type": "land" }, { "to": "south_america_south", "type": "sea" } ] },
+
+    { "id": "amazonia", "name": "Amazonia", "population": 90000000, "wealth": 0.30, "climate": "tropical", "hemisphere": -1, "map_x": 140, "map_y": 96,
+      "connections": [ { "to": "central_america", "type": "land" }, { "to": "south_america_south", "type": "land" }, { "to": "west_africa", "type": "sea" } ] },
+
+    { "id": "south_america_south", "name": "Patagonia", "population": 130000000, "wealth": 0.60, "climate": "temperate", "hemisphere": -1, "map_x": 132, "map_y": 124,
+      "connections": [ { "to": "amazonia", "type": "land" }, { "to": "central_america", "type": "sea" }, { "to": "southern_africa", "type": "sea" } ] },
+
+    { "id": "west_europe", "name": "Western Europe", "population": 200000000, "wealth": 0.95, "climate": "temperate", "hemisphere": 1, "map_x": 236, "map_y": 30,
+      "connections": [ { "to": "east_europe", "type": "land" }, { "to": "scandinavia", "type": "land" }, { "to": "mediterranean", "type": "land" }, { "to": "north_africa", "type": "sea" }, { "to": "nam_east", "type": "air" } ] },
+
+    { "id": "east_europe", "name": "Eastern Europe", "population": 130000000, "wealth": 0.70, "climate": "temperate", "hemisphere": 1, "map_x": 270, "map_y": 26,
+      "connections": [ { "to": "west_europe", "type": "land" }, { "to": "scandinavia", "type": "land" }, { "to": "mediterranean", "type": "land" }, { "to": "middle_east", "type": "land" }, { "to": "siberia", "type": "land" } ] },
+
+    { "id": "scandinavia", "name": "Scandinavia", "population": 40000000, "wealth": 0.92, "climate": "cold", "hemisphere": 1, "map_x": 252, "map_y": 12,
+      "connections": [ { "to": "west_europe", "type": "land" }, { "to": "east_europe", "type": "land" }, { "to": "siberia", "type": "land" } ] },
+
+    { "id": "mediterranean", "name": "Mediterranean", "population": 120000000, "wealth": 0.75, "climate": "arid", "hemisphere": 1, "map_x": 246, "map_y": 46,
+      "connections": [ { "to": "west_europe", "type": "land" }, { "to": "east_europe", "type": "land" }, { "to": "north_africa", "type": "sea" }, { "to": "middle_east", "type": "sea" } ] },
+
+    { "id": "north_africa", "name": "North Africa", "population": 170000000, "wealth": 0.50, "climate": "arid", "hemisphere": 1, "map_x": 250, "map_y": 64,
+      "connections": [ { "to": "west_africa", "type": "land" }, { "to": "east_africa", "type": "land" }, { "to": "mediterranean", "type": "sea" }, { "to": "middle_east", "type": "land" }, { "to": "west_europe", "type": "sea" } ] },
+
+    { "id": "west_africa", "name": "West Africa", "population": 220000000, "wealth": 0.22, "climate": "tropical", "hemisphere": 1, "map_x": 232, "map_y": 86,
+      "connections": [ { "to": "north_africa", "type": "land" }, { "to": "east_africa", "type": "land" }, { "to": "southern_africa", "type": "land" }, { "to": "amazonia", "type": "sea" } ] },
+
+    { "id": "east_africa", "name": "East Africa", "population": 200000000, "wealth": 0.25, "climate": "tropical", "hemisphere": -1, "map_x": 276, "map_y": 90,
+      "connections": [ { "to": "north_africa", "type": "land" }, { "to": "west_africa", "type": "land" }, { "to": "southern_africa", "type": "land" }, { "to": "india", "type": "sea" }, { "to": "middle_east", "type": "land" } ] },
+
+    { "id": "southern_africa", "name": "Southern Africa", "population": 90000000, "wealth": 0.42, "climate": "arid", "hemisphere": -1, "map_x": 258, "map_y": 120,
+      "connections": [ { "to": "west_africa", "type": "land" }, { "to": "east_africa", "type": "land" }, { "to": "south_america_south", "type": "sea" } ] },
+
+    { "id": "middle_east", "name": "Middle East", "population": 180000000, "wealth": 0.65, "climate": "arid", "hemisphere": 1, "map_x": 296, "map_y": 58,
+      "connections": [ { "to": "east_europe", "type": "land" }, { "to": "north_africa", "type": "land" }, { "to": "east_africa", "type": "land" }, { "to": "india", "type": "land" }, { "to": "mediterranean", "type": "sea" } ] },
+
+    { "id": "india", "name": "South Asia", "population": 900000000, "wealth": 0.38, "climate": "tropical", "hemisphere": 1, "map_x": 322, "map_y": 82,
+      "connections": [ { "to": "middle_east", "type": "land" }, { "to": "east_africa", "type": "sea" }, { "to": "southeast_asia", "type": "sea" }, { "to": "china", "type": "land" } ] },
+
+    { "id": "southeast_asia", "name": "Southeast Asia", "population": 350000000, "wealth": 0.45, "climate": "tropical", "hemisphere": 1, "map_x": 352, "map_y": 90,
+      "connections": [ { "to": "india", "type": "sea" }, { "to": "china", "type": "land" }, { "to": "australia", "type": "sea" }, { "to": "japan_koreas", "type": "sea" } ] },
+
+    { "id": "china", "name": "East Asia", "population": 800000000, "wealth": 0.58, "climate": "temperate", "hemisphere": 1, "map_x": 338, "map_y": 46,
+      "connections": [ { "to": "india", "type": "land" }, { "to": "southeast_asia", "type": "land" }, { "to": "siberia", "type": "land" }, { "to": "japan_koreas", "type": "sea" } ] },
+
+    { "id": "japan_koreas", "name": "Japan & Koreas", "population": 210000000, "wealth": 0.90, "climate": "temperate", "hemisphere": 1, "map_x": 380, "map_y": 40,
+      "connections": [ { "to": "china", "type": "sea" }, { "to": "siberia", "type": "sea" }, { "to": "southeast_asia", "type": "sea" }, { "to": "nam_west", "type": "sea" } ] },
+
+    { "id": "siberia", "name": "Northern Asia", "population": 60000000, "wealth": 0.45, "climate": "cold", "hemisphere": 1, "map_x": 328, "map_y": 12,
+      "connections": [ { "to": "east_europe", "type": "land" }, { "to": "scandinavia", "type": "land" }, { "to": "china", "type": "land" }, { "to": "japan_koreas", "type": "air" } ] },
+
+    { "id": "australia", "name": "Australia", "population": 30000000, "wealth": 0.88, "climate": "arid", "hemisphere": -1, "map_x": 410, "map_y": 120,
+      "connections": [ { "to": "southeast_asia", "type": "sea" }, { "to": "pacific_islands", "type": "sea" } ] },
+
+    { "id": "pacific_islands", "name": "Pacific Islands", "population": 20000000, "wealth": 0.50, "climate": "tropical", "hemisphere": -1, "map_x": 448, "map_y": 92,
+      "connections": [ { "to": "australia", "type": "sea" }, { "to": "nam_west", "type": "air" }, { "to": "japan_koreas", "type": "sea" } ] }
+  ]
+}

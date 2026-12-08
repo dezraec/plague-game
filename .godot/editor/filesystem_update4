@@ -1,0 +1,8 @@
+res://scripts/ui/game.gd
+res://scripts/ui/game_over.gd
+res://scripts/ui/leaderboard.gd
+res://scripts/ui/main_menu.gd
+res://scripts/ui/map_view.gd
+res://scripts/ui/meta_screen.gd
+res://scripts/ui/ticker.gd
+res://scripts/ui/ui_kit.gd
