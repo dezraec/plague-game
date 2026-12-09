@@ -42,6 +42,12 @@ func _initialize() -> void:
 	var min_score := 1.0e18
 	var max_score := 0.0
 	var causes: Dictionary = {}
+	# Event variety: how often does the same card come up twice in one run?
+	var events_sum := 0.0
+	var distinct_sum := 0.0
+	var repeats_sum := 0.0
+	var worst_repeat_sum := 0.0
+	var all_seen: Dictionary = {}
 
 	for i in range(runs):
 		var seed_value := i * 7919 + 13
@@ -53,8 +59,13 @@ func _initialize() -> void:
 		})
 
 		var guard := 0
+		var seen: Dictionary = {}
 		while not r.ended and guard < MAX_TURNS:
 			guard += 1
+			if str(r.pending.get("kind", "event")) == "event" and str(r.pending.get("id", "")) != "":
+				var eid := str(r.pending["id"])
+				seen[eid] = int(seen.get(eid, 0)) + 1
+				all_seen[eid] = true
 			var count := 1
 			if str(r.pending.get("kind", "event")) == "upgrade":
 				var offers: Array = r.pending.get("offers", [])
@@ -82,6 +93,16 @@ func _initialize() -> void:
 		var cause := str(r.cause)
 		causes[cause] = int(causes.get(cause, 0)) + 1
 
+		var ev_total := 0
+		var worst := 0
+		for id in seen.keys():
+			ev_total += int(seen[id])
+			worst = maxi(worst, int(seen[id]))
+		events_sum += float(ev_total)
+		distinct_sum += float(seen.size())
+		repeats_sum += float(ev_total - seen.size())
+		worst_repeat_sum += float(worst)
+
 	var n := float(runs)
 	print("turns      avg %5.1f   min %d   max %d" % [turns_sum / n, min_turns, max_turns])
 	print("score      avg %8.0f  min %.0f  max %.0f" % [score_sum / n, min_score, max_score])
@@ -89,6 +110,10 @@ func _initialize() -> void:
 	print("deaths     avg %s" % Fmt.num(dead_sum / n))
 	print("regions    avg %5.1f" % (regions_sum / n))
 	print("cure @ end avg %5.1f%%" % (cure_sum / n))
+	print("\nevent variety (per run):")
+	print("  cards drawn  avg %5.1f   distinct %5.1f   repeats %5.1f" % [events_sum / n, distinct_sum / n, repeats_sum / n])
+	print("  most-repeated card shown avg %.2f times   (%d different cards seen overall)" % [worst_repeat_sum / n, all_seen.size()])
+
 	print("\nend causes:")
 	for k in causes.keys():
 		print("  %4d  %s" % [int(causes[k]), k])

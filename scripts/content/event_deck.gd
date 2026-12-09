@@ -6,11 +6,18 @@ class_name EventDeck
 extends RefCounted
 
 var events: Array = []
-var _last_id := ""
+
+## How many times each event id has been offered THIS run (a deck lives exactly
+## as long as its Run). Every repeat multiplies the card's weight by
+## REPEAT_DECAY, so a seen card is far less likely to come back -- but it can
+## still come back if nothing else qualifies, so the deck never runs dry.
+const REPEAT_DECAY := 0.02
+var _seen: Dictionary = {}
 
 
 func load_from_array(arr: Array) -> void:
 	events.clear()
+	_seen.clear()
 	for e in arr:
 		if typeof(e) == TYPE_DICTIONARY and e.has("choices"):
 			events.append(e)
@@ -26,9 +33,11 @@ func draw(ctx: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
 		if not _passes(e, ctx):
 			continue
 		var w := float(e.get("weight", 10))
-		# Slight anti-repeat bias so you don't see the same card twice in a row.
-		if str(e.get("id", "")) == _last_id:
-			w *= 0.15
+		# Anti-repeat: the more often this card has already shown up this run,
+		# the less likely it is to be drawn again (so never twice in a row either).
+		var times_seen := int(_seen.get(str(e.get("id", "")), 0))
+		if times_seen > 0:
+			w *= pow(REPEAT_DECAY, float(times_seen))
 		if w <= 0.0:
 			continue
 		pool.append({ "event": e, "weight": w })
@@ -45,7 +54,8 @@ func draw(ctx: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
 			picked = entry["event"]
 			break
 
-	_last_id = str(picked.get("id", ""))
+	var picked_id := str(picked.get("id", ""))
+	_seen[picked_id] = int(_seen.get(picked_id, 0)) + 1
 	return _instantiate(picked, ctx)
 
 

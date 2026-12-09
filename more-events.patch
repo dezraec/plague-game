@@ -1,0 +1,1137 @@
+diff --git a/data/events.json b/data/events.json
+index bb3b258..3530738 100644
+--- a/data/events.json
++++ b/data/events.json
+@@ -242,6 +242,1024 @@
+         { "label": "Push the mutation", "effects": {}, "gamble": { "chance": 0.65, "success": { "infectivity": 0.09 }, "fail": { "severity": 0.06, "awareness": 6.0 }, "success_result": "Spikier. Faster. Better dressed.", "fail_result": "You are now extremely noticeable and slightly worse at your job." } },
+         { "label": "Stay stable", "effects": { "stealth": 0.05 }, "result": "Stability is underrated by viruses and economists alike." }
+       ]
++    },
++    {
++      "id": "gym_bench",
++      "weight": 16,
++      "conditions": { "max_turn": 12 },
++      "text": "A man in {region} is wiping down a gym bench with his own shirt. Then he uses the shirt on his face.",
++      "choices": [
++        { "label": "Ride the shirt", "effects": { "infect_random": 0.012 }, "result": "Laundry day is a myth." },
++        { "label": "Move into the locker room", "effects": { "infectivity": 0.04, "awareness": 3.0 }, "result": "Steam, flip-flops, shared benches. Chef's kiss." },
++        { "label": "Hide in the protein shaker", "effects": { "stealth": 0.04 }, "result": "Nobody has ever washed one properly." }
++      ]
++    },
++    {
++      "id": "office_cake",
++      "weight": 16,
++      "conditions": { "min_turn": 2, "max_turn": 16 },
++      "text": "It's someone's birthday in {region}. The cake is being cut with a knife that has seen several hands.",
++      "choices": [
++        { "label": "Blow out the candles", "effects": { "infectivity": 0.04 }, "result": "Wish granted. Nobody asked what you wished for." },
++        { "label": "Lurk in the break room", "effects": { "stealth": 0.04 }, "result": "The microwave handle is a bustling hub." },
++        { "label": "Take the lift", "effects": { "infect_random": 0.015, "cure_delay": 1.0 }, "result": "Lifts: the airports of office buildings." }
++      ]
++    },
++    {
++      "id": "cough_syrup",
++      "weight": 12,
++      "conditions": { "max_turn": 14 },
++      "text": "A pharmacist in {region} has noticed cough syrup is flying off the shelves. She's making a note.",
++      "choices": [
++        { "label": "Nudge her toward a calmer theory", "effects": { "cure_delay": 1.5, "stealth": 0.03 }, "result": "It's a bad season. Everyone agrees. Nobody checks." },
++        { "label": "Cough louder", "effects": { "infectivity": 0.04, "awareness": 4.0 }, "result": "She's stopped making a note and started writing a report." },
++        { "label": "Switch to a dry cough", "effects": { "stealth": 0.05, "severity": -0.02 }, "result": "Dry coughs: so easy to blame on the air conditioning." }
++      ]
++    },
++    {
++      "id": "group_chat",
++      "weight": 14,
++      "conditions": { "max_turn": 12 },
++      "text": "The group chat in {region} is full of coughing emojis. Someone suggests staying in. Everyone replies 'lol'.",
++      "choices": [
++        { "label": "Encourage the weekend away", "effects": { "infect_random": 0.02, "infectivity": 0.02 }, "result": "Seven friends, one rental car, zero open windows." },
++        { "label": "Make it a mystery", "effects": { "stealth": 0.04, "awareness": -3.0 }, "result": "Allergies, everyone decides. Everyone is wrong." },
++        { "label": "Send a very good meme", "effects": { "infectivity": 0.03, "awareness": 3.0 }, "result": "It's the funniest thing they've seen all week. It spreads." }
++      ]
++    },
++    {
++      "id": "school_assembly",
++      "weight": 14,
++      "conditions": { "min_turn": 3, "max_turn": 18 },
++      "text": "A primary school in {region} is holding a full assembly in a hall with no windows.",
++      "choices": [
++        { "label": "Ride the recorder recital", "effects": { "infectivity": 0.05, "awareness": 4.0 }, "result": "Three hundred children, one recorder, no chance." },
++        { "label": "Wait for pick-up time", "effects": { "infect_random": 0.02 }, "result": "Parents are an excellent delivery network." },
++        { "label": "Keep a low profile", "effects": { "stealth": 0.04 }, "result": "Children are great at spreading things and terrible at reporting them." }
++      ]
++    },
++    {
++      "id": "night_bus",
++      "weight": 12,
++      "conditions": { "max_turn": 15 },
++      "text": "The last night bus in {region} is packed, warm, and smells of regret.",
++      "choices": [
++        { "label": "Take the back seat", "effects": { "infect_random": 0.015, "stealth": 0.02 }, "result": "Nobody looks at the back of the bus. Nobody wants to." },
++        { "label": "Cling to the handrail", "effects": { "infectivity": 0.04 }, "result": "The handrail has seen things." },
++        { "label": "Follow a passenger home", "effects": { "infect_random": 0.02, "cure_delay": 1.0 }, "result": "He lives with seven flatmates. Congratulations." }
++      ]
++    },
++    {
++      "id": "free_samples",
++      "weight": 12,
++      "conditions": { "max_turn": 16 },
++      "text": "A supermarket in {region} is handing out cheese samples. One toothpick tub, forty hands.",
++      "choices": [
++        { "label": "Hop onto a toothpick", "effects": { "infectivity": 0.03, "stealth": 0.02 }, "result": "Free sample, free ride." },
++        { "label": "Take the trolley", "effects": { "infect_random": 0.015 }, "result": "Trolley handles: shared by everyone, cleaned by nobody." },
++        { "label": "Cough over the cheese", "effects": { "infectivity": 0.04, "awareness": 3.0 }, "result": "The cheese was already questionable." }
++      ]
++    },
++    {
++      "id": "hand_dryer",
++      "weight": 10,
++      "conditions": { "min_turn": 2, "max_turn": 14 },
++      "text": "The hand dryer in a {region} airport bathroom works perfectly. As a particle distribution system.",
++      "choices": [
++        { "label": "Let it blow", "effects": { "infect_random": 0.02 }, "result": "Six hundred hands a day, zero soap." },
++        { "label": "Hide in the paper towels", "effects": { "stealth": 0.04 }, "result": "Nobody has ever inspected the paper towel bin." },
++        { "label": "Jam the sink sensor", "effects": { "infectivity": 0.03, "awareness": 3.0 }, "result": "Now everyone's touching the tap. Mostly twice." }
++      ]
++    },
++    {
++      "id": "metro_pole",
++      "weight": 14,
++      "conditions": { "min_turn": 2, "max_turn": 20 },
++      "text": "Rush hour on the {region} metro. Four hundred people, one pole.",
++      "choices": [
++        { "label": "Take the pole", "effects": { "infectivity": 0.04 }, "result": "A shared pole is a shared destiny." },
++        { "label": "Ride the turnstile", "effects": { "infect_random": 0.015, "stealth": 0.02 }, "result": "Tap in. Tap out. Tap everyone." },
++        { "label": "Hitch a ride on a briefcase", "effects": { "infect_random": 0.02, "cure_delay": 1.0 }, "result": "Off to the suburbs for a quiet weekend." }
++      ]
++    },
++    {
++      "id": "wedding_dancefloor",
++      "weight": 12,
++      "conditions": { "min_turn": 3, "max_turn": 22 },
++      "text": "A wedding in {region} has 220 guests, an open bar, and a very long conga line.",
++      "choices": [
++        { "label": "Join the conga line", "effects": { "infectivity": 0.05, "awareness": 4.0 }, "result": "Everyone had a lovely time. Briefly." },
++        { "label": "Catch the bouquet", "effects": { "infect_random": 0.02 }, "result": "It's heading for a different continent. By coach." },
++        { "label": "Stay in the cloakroom", "effects": { "stealth": 0.04, "severity": -0.02 }, "result": "Nobody notices the cloakroom. Nobody ever does." }
++      ]
++    },
++    {
++      "id": "yoga_retreat",
++      "weight": 8,
++      "conditions": { "min_turn": 3, "max_turn": 24 },
++      "text": "A yoga retreat in {region} is doing 'cleansing breathwork' in a small sealed room.",
++      "choices": [
++        { "label": "Breathe in", "effects": { "infectivity": 0.05 }, "result": "Namaste, spreads." },
++        { "label": "Breathe out, politely", "effects": { "stealth": 0.04, "awareness": -3.0 }, "result": "Everyone's too serene to notice a thing." },
++        { "label": "Offer a free class", "effects": { "infect_random": 0.02, "awareness": 2.0 }, "result": "Come for the stretch. Stay for the spread." }
++      ]
++    },
++    {
++      "id": "karaoke_night",
++      "weight": 10,
++      "conditions": { "min_turn": 3, "max_turn": 25 },
++      "text": "Karaoke night in {region}. One microphone, everyone's friends, and nobody's quite in tune.",
++      "choices": [
++        { "label": "Take the mic", "effects": {}, "gamble": { "chance": 0.55, "success": { "infectivity": 0.07 }, "fail": { "awareness": 6.0, "cure_delay": -1.0 }, "success_result": "A standing ovation. And a standing infection.", "fail_result": "Someone filmed your key change. It's trending." } },
++        { "label": "Sing along from the back", "effects": { "stealth": 0.03, "infect_random": 0.012 }, "result": "Backing vocals are underrated." }
++      ]
++    },
++    {
++      "id": "dentist_chair",
++      "weight": 8,
++      "conditions": { "max_turn": 15 },
++      "text": "A dentist in {region} spends all day with her hands in forty open mouths. You're pleased with the data.",
++      "choices": [
++        { "label": "Check in for a cleaning", "effects": { "infectivity": 0.03, "stealth": 0.02 }, "result": "She wore gloves. You were polite about it." },
++        { "label": "Cling to the drill", "effects": { "infect_random": 0.015 }, "result": "It's not very hygienic, honestly." },
++        { "label": "Stay in the waiting room", "effects": { "stealth": 0.04 }, "result": "Magazines from 2011. Wonderful for transmission." }
++      ]
++    },
++    {
++      "id": "library_return",
++      "weight": 8,
++      "conditions": { "max_turn": 18 },
++      "text": "A library in {region} has received a book twelve years overdue. It's been somewhere damp.",
++      "choices": [
++        { "label": "Hide in the pages", "effects": { "stealth": 0.04, "humidity_tol": 0.08 }, "result": "Dust jacket, dust cover, dust everywhere." },
++        { "label": "Catch a ride with the librarian", "effects": { "infect_random": 0.015 }, "result": "She stamps six hundred loans a day. Stamp, stamp, stamp." },
++        { "label": "Cough in the quiet section", "effects": { "infectivity": 0.04, "awareness": 3.0 }, "result": "Shh. It's already too late." }
++      ]
++    },
++    {
++      "id": "church_choir",
++      "weight": 9,
++      "conditions": { "min_turn": 3, "max_turn": 20 },
++      "text": "A church choir in {region} is rehearsing indoors. Sixty singers, one ventilation system.",
++      "choices": [
++        { "label": "Sing the harmony", "effects": { "infectivity": 0.05, "awareness": 3.0 }, "result": "Everyone's pitch is perfect. Everyone's germs are too." },
++        { "label": "Hide in the hymn books", "effects": { "stealth": 0.04 }, "result": "Sacred, silent, and shared." },
++        { "label": "Go to the tea afterwards", "effects": { "infect_random": 0.02, "cure_delay": 1.0 }, "result": "Tea, biscuits, and a very tasteful handshake." }
++      ]
++    },
++    {
++      "id": "bake_sale",
++      "weight": 8,
++      "conditions": { "max_turn": 14 },
++      "text": "There's a bake sale in {region}. Every cupcake has been breathed on by a very enthusiastic child.",
++      "choices": [
++        { "label": "Ride a cupcake", "effects": { "infect_random": 0.015, "infectivity": 0.02 }, "result": "Sprinkles are optional. Spreading is not." },
++        { "label": "Lurk in the cake tin", "effects": { "stealth": 0.04 }, "result": "The tin is warm and unwatched." },
++        { "label": "Cough at the cash box", "effects": { "infectivity": 0.04 }, "result": "Money has never been this contaminated." }
++      ]
++    },
++    {
++      "id": "food_truck_fest",
++      "weight": 12,
++      "conditions": { "min_turn": 4 },
++      "text": "A food truck festival in {region}. The taco queue is 45 minutes, shoulder to shoulder.",
++      "choices": [
++        { "label": "Join the queue", "effects": { "infectivity": 0.04, "awareness": 3.0 }, "result": "Forty-five minutes, zero personal space." },
++        { "label": "Season the salsa", "effects": { "infect_random": 0.02, "stealth": 0.02 }, "result": "A little kick for the tourists." },
++        { "label": "Mingle by the bins", "effects": { "stealth": 0.04, "humidity_tol": 0.06 }, "result": "Warm, moist, and fully ignored." }
++      ]
++    },
++    {
++      "id": "stadium_tour",
++      "weight": 12,
++      "conditions": { "min_turn": 5 },
++      "text": "A band in {region} is on a sold-out stadium tour. The crowd is singing along at full volume.",
++      "choices": [
++        { "label": "Scream the chorus", "effects": { "infectivity": 0.05, "awareness": 4.0 }, "result": "Fifty thousand people, one pretty good singalong." },
++        { "label": "Hide in the merch queue", "effects": { "infect_random": 0.02 }, "result": "A T-shirt costs forty pounds. So does a ticket to your tour." },
++        { "label": "Follow the tour bus", "effects": { "infect_random": 0.025, "cure_delay": 1.5 }, "result": "Next stop: three countries and one very sweaty tour manager." }
++      ]
++    },
++    {
++      "id": "championship_final",
++      "weight": 12,
++      "conditions": { "min_turn": 6, "min_regions": 2 },
++      "text": "The championship final is on in {region}. Ninety thousand fans, three hours, one very enthusiastic stadium.",
++      "choices": [
++        { "label": "Do the wave", "effects": { "infectivity": 0.05, "awareness": 4.0 }, "result": "Whoosh. Whoosh. Whoosh." },
++        { "label": "Follow the fans home", "effects": { "infect_random": 0.03 }, "result": "Every supporter has a hometown. Many have two." },
++        { "label": "Hide in the hot dog stand", "effects": { "stealth": 0.04, "heat_tol": 0.06 }, "result": "Warm, greasy, and under surveillance by no one." }
++      ]
++    },
++    {
++      "id": "rideshare_pool",
++      "weight": 10,
++      "conditions": { "min_turn": 3 },
++      "text": "A rideshare in {region} picks up four strangers heading to the same airport.",
++      "choices": [
++        { "label": "Take the middle seat", "effects": { "infectivity": 0.04 }, "result": "Seatbelt buckled. Spread-belt buckled." },
++        { "label": "Rate the driver five stars", "effects": { "stealth": 0.03, "infect_random": 0.012 }, "result": "Impeccable service. Impeccable symptoms." },
++        { "label": "Take the scenic route", "effects": { "infect_random": 0.02, "cure_delay": 1.0 }, "result": "You've turned a four-minute detour into a continental tour." }
++      ]
++    },
++    {
++      "id": "wellness_influencer",
++      "weight": 10,
++      "conditions": { "min_turn": 5 },
++      "text": "A wellness influencer in {region} swears she cured you with ginger. She's sponsored by ginger.",
++      "choices": [
++        { "label": "Let her keep the credit", "effects": { "stealth": 0.04, "awareness": -4.0 }, "result": "Ginger sales have never been higher. Neither have you." },
++        { "label": "Cough on her livestream", "effects": { "infectivity": 0.04, "awareness": 5.0 }, "result": "Eight hundred thousand viewers, one wellness regime." },
++        { "label": "Back the ginger theory", "effects": { "cure_delay": 2.0, "stealth": 0.02 }, "result": "Three million people try a root vegetable. The root vegetable is thriving." }
++      ]
++    },
++    {
++      "id": "trade_conference",
++      "weight": 10,
++      "conditions": { "min_turn": 4 },
++      "text": "A trade conference in {region}: 4,000 salespeople, name tags, and very firm handshakes.",
++      "choices": [
++        { "label": "Shake every hand", "effects": { "infectivity": 0.05, "awareness": 3.0 }, "result": "Four thousand networking opportunities." },
++        { "label": "Take the lanyards", "effects": { "infect_random": 0.025 }, "result": "They're going home on six different flights." },
++        { "label": "Stay in the lanyard bag", "effects": { "stealth": 0.04 }, "result": "Free pens, free totes, free you." }
++      ]
++    },
++    {
++      "id": "festival_mud",
++      "weight": 9,
++      "conditions": { "min_turn": 6, "min_regions": 2 },
++      "text": "A music festival in {region} has turned into a mud bath. Nobody is washing anything.",
++      "choices": [
++        { "label": "Roll in the mud", "effects": { "humidity_tol": 0.1, "infectivity": 0.02 }, "result": "Dirt: a pathogen's best friend." },
++        { "label": "Share the portaloo", "effects": { "infect_random": 0.02, "awareness": 3.0 }, "result": "The queue is forty deep. The lock is broken." },
++        { "label": "Stay dry in the VIP tent", "effects": { "stealth": 0.04, "cure_delay": 1.0 }, "result": "Rich people get sick too." }
++      ]
++    },
++    {
++      "id": "dating_apps",
++      "weight": 9,
++      "conditions": { "min_turn": 4 },
++      "text": "Dating apps in {region} are booming. First dates are close, indoors, and mostly awkward.",
++      "choices": [
++        { "label": "Swipe right", "effects": { "infectivity": 0.04 }, "result": "It's a match. You're both a little feverish." },
++        { "label": "Slide into the DMs", "effects": { "infect_random": 0.02, "stealth": 0.02 }, "result": "Second dates are in other cities." },
++        { "label": "Ghost them", "effects": { "stealth": 0.04, "awareness": -3.0 }, "result": "Nobody ever blames a virus for ghosting." }
++      ]
++    },
++    {
++      "id": "freshers_week",
++      "weight": 12,
++      "conditions": { "min_turn": 5 },
++      "text": "Freshers' week in {region}. Forty thousand students, one student bar, zero sleep.",
++      "choices": [
++        { "label": "Go to every party", "effects": { "infectivity": 0.05, "awareness": 3.0 }, "result": "Their immune systems have not been to this party." },
++        { "label": "Share a flat", "effects": { "infect_random": 0.02, "stealth": 0.02 }, "result": "Eight students, one kettle, one bathroom." },
++        { "label": "Travel home for the holidays", "effects": { "infect_random": 0.03, "cure_delay": 1.5 }, "result": "They're taking their laundry. And you." }
++      ]
++    },
++    {
++      "id": "family_dinner",
++      "weight": 10,
++      "conditions": { "min_turn": 4 },
++      "text": "A three-generation family dinner in {region}. Grandma is hugging everyone, and passing the potatoes.",
++      "choices": [
++        { "label": "Take the hug", "effects": { "infectivity": 0.05 }, "result": "Warm, loving, and thoroughly contagious." },
++        { "label": "Hide in the gravy", "effects": { "stealth": 0.04 }, "result": "Nobody ever suspects the gravy." },
++        { "label": "Go home in a doggy bag", "effects": { "infect_random": 0.02 }, "result": "Leftovers for the next four days." }
++      ]
++    },
++    {
++      "id": "coach_tour",
++      "weight": 9,
++      "conditions": { "min_turn": 5 },
++      "text": "A coach tour in {region}: fifty-two pensioners, one proud guide, and a very historic handrail.",
++      "choices": [
++        { "label": "Hold the handrail", "effects": { "infectivity": 0.04, "stealth": 0.02 }, "result": "Seven hundred years of heritage, three days of you." },
++        { "label": "Take the gift shop", "effects": { "infect_random": 0.02, "awareness": 2.0 }, "result": "A tea towel and a cough. Souvenirs." },
++        { "label": "Fly back with them", "effects": { "infect_random": 0.03, "cure_delay": 1.5 }, "result": "They're all going home, spread across three countries." }
++      ]
++    },
++    {
++      "id": "village_gossip",
++      "weight": 8,
++      "conditions": { "min_turn": 3 },
++      "text": "Rumour has it a village near {region} has 'a bit of a cough'. The whole town is going round to check.",
++      "choices": [
++        { "label": "Let them in", "effects": { "infect_random": 0.02, "infectivity": 0.02 }, "result": "Visiting hours, visiting germs." },
++        { "label": "Be a good neighbour", "effects": { "stealth": 0.03, "awareness": -3.0 }, "result": "Soup, sympathy, and a gentle reassurance." },
++        { "label": "Hide in the casserole", "effects": { "cure_delay": 1.5, "stealth": 0.02 }, "result": "The casserole's been passed to six different houses." }
++      ]
++    },
++    {
++      "id": "pigeon_flyway",
++      "weight": 8,
++      "conditions": { "min_turn": 5 },
++      "text": "A flock of pigeons in {region} is migrating through three airports and a hospital car park.",
++      "choices": [
++        { "label": "Hitch a ride on a wing", "effects": { "infect_random": 0.025 }, "result": "Economy class, free of charge." },
++        { "label": "Settle in the feathers", "effects": { "stealth": 0.04, "cold_tol": 0.06 }, "result": "Warm, soft, and unbothered by authorities." },
++        { "label": "Sit on the statue", "effects": { "infectivity": 0.03, "awareness": 2.0 }, "result": "Pigeons are an excellent first impression." }
++      ]
++    },
++    {
++      "id": "rail_strike",
++      "weight": 10,
++      "conditions": { "min_turn": 6, "min_regions": 2 },
++      "text": "A rail strike in {region} has pushed everyone onto the same three buses.",
++      "choices": [
++        { "label": "Take the bus", "effects": { "infectivity": 0.05 }, "result": "Sixty people in a vehicle designed for thirty." },
++        { "label": "Share a taxi", "effects": { "infect_random": 0.02, "stealth": 0.02 }, "result": "Fare split four ways. Germs split four ways." },
++        { "label": "Join the picket line", "effects": { "awareness": 3.0, "infectivity": 0.03 }, "result": "A picket line is a very close-knit community." }
++      ]
++    },
++    {
++      "id": "barber_chat",
++      "weight": 8,
++      "conditions": { "min_turn": 3 },
++      "text": "A barber in {region} has a chatty clientele and a chair that's never wiped.",
++      "choices": [
++        { "label": "Take a trim", "effects": { "infectivity": 0.03, "stealth": 0.02 }, "result": "Just a little off the top. Just a little on." },
++        { "label": "Cling to the cape", "effects": { "infect_random": 0.015 }, "result": "It's been used on two hundred heads this week." },
++        { "label": "Listen to the gossip", "effects": { "cure_delay": 1.5 }, "result": "Rumour goes round the shop faster than you do." }
++      ]
++    },
++    {
++      "id": "sleepover",
++      "weight": 8,
++      "conditions": { "min_turn": 2, "max_turn": 20 },
++      "text": "Seven kids in {region} are at a sleepover. Nobody's sleeping. Everybody's sharing the same bowl of crisps.",
++      "choices": [
++        { "label": "Join the crisps", "effects": { "infectivity": 0.04 }, "result": "Seven hands, one bowl, zero chance." },
++        { "label": "Hide in the sleeping bags", "effects": { "stealth": 0.04, "cold_tol": 0.06 }, "result": "Warm, cosy, and entirely unsupervised." },
++        { "label": "Ride home with a parent", "effects": { "infect_random": 0.02, "cure_delay": 1.0 }, "result": "A lift to the suburbs. How thoughtful." }
++      ]
++    },
++    {
++      "id": "self_checkout",
++      "weight": 8,
++      "conditions": { "min_turn": 4 },
++      "text": "The self-checkout screen at a {region} supermarket has been touched by every shopper since 7 a.m.",
++      "choices": [
++        { "label": "Cling to the screen", "effects": { "infectivity": 0.04 }, "result": "'Unexpected item in bagging area.' It's you." },
++        { "label": "Join the receipt roll", "effects": { "stealth": 0.04 }, "result": "Receipts: so personal, so rarely read." },
++        { "label": "Slip into the shopping bags", "effects": { "infect_random": 0.02, "awareness": -3.0 }, "result": "Off to six different suburbs." }
++      ]
++    },
++    {
++      "id": "couriers",
++      "weight": 9,
++      "conditions": { "min_turn": 6 },
++      "text": "Delivery couriers in {region} are criss-crossing the city with fourteen orders each, handing parcels to strangers.",
++      "choices": [
++        { "label": "Ride the delivery bag", "effects": { "infect_random": 0.025 }, "result": "Hot food, cold hands, warm regards." },
++        { "label": "Cough at the doorstep", "effects": { "infectivity": 0.04, "awareness": 3.0 }, "result": "Contactless delivery. Contact-full everything else." },
++        { "label": "Sit in the parcel", "effects": { "stealth": 0.04, "cure_delay": 1.0 }, "result": "Nobody ever washes a cardboard box." }
++      ]
++    },
++    {
++      "id": "taxi_chat",
++      "weight": 8,
++      "conditions": { "min_turn": 3 },
++      "text": "A taxi driver in {region} has been driving a very sick passenger around for an hour. He's chatty.",
++      "choices": [
++        { "label": "Take the front seat", "effects": { "infectivity": 0.04, "stealth": 0.02 }, "result": "Window closed. Air conditioning on. Conversation ongoing." },
++        { "label": "Distract the sat-nav", "effects": { "infect_random": 0.02, "cure_delay": 1.0 }, "result": "A scenic route through four districts." },
++        { "label": "Be a quiet passenger", "effects": { "stealth": 0.05 }, "result": "You don't tip. You also don't make noise." }
++      ]
++    },
++    {
++      "id": "cinema_popcorn",
++      "weight": 8,
++      "conditions": { "min_turn": 4 },
++      "text": "A cinema in {region} is showing a three-hour epic. The popcorn's shared and so is the air.",
++      "choices": [
++        { "label": "Share the popcorn", "effects": { "infectivity": 0.04 }, "result": "Three hours of intermission-free spreading." },
++        { "label": "Hide under the seat", "effects": { "stealth": 0.04, "humidity_tol": 0.06 }, "result": "Sticky floors, a century of germs." },
++        { "label": "Cough during the quiet bit", "effects": { "infectivity": 0.03, "awareness": 4.0 }, "result": "Four hundred heads turn. Two hundred of them are soon yours." }
++      ]
++    },
++    {
++      "id": "street_market",
++      "weight": 9,
++      "conditions": { "min_turn": 5 },
++      "text": "A weekend street market in {region}: tourists, crowds, and a man selling pre-owned scarves.",
++      "choices": [
++        { "label": "Try on a scarf", "effects": { "infectivity": 0.03, "stealth": 0.02 }, "result": "One size fits all. Including you." },
++        { "label": "Follow a tourist", "effects": { "infect_random": 0.03, "cure_delay": 1.0 }, "result": "Souvenirs. Mementos. Microbes." },
++        { "label": "Haggle loudly", "effects": { "infectivity": 0.04, "awareness": 3.0 }, "result": "A fine deal for everyone involved." }
++      ]
++    },
++    {
++      "id": "sanitiser_shortage",
++      "weight": 12,
++      "conditions": { "min_awareness": 18.0 },
++      "text": "Hand sanitiser has sold out across {region}. A man is selling homemade batches in a recycled water bottle.",
++      "choices": [
++        { "label": "Buy a bottle", "effects": { "infectivity": 0.04, "stealth": 0.03 }, "result": "It's 40% vodka and 60% optimism." },
++        { "label": "Spread the shortage", "effects": { "awareness": 4.0, "cure_delay": 1.5 }, "result": "Panic spreads faster than you do." },
++        { "label": "Hide in the soap dish", "effects": { "stealth": 0.04, "humidity_tol": 0.06 }, "result": "Soap scum is a surprisingly robust ecosystem." }
++      ]
++    },
++    {
++      "id": "news_cough",
++      "weight": 10,
++      "conditions": { "min_awareness": 20.0 },
++      "text": "A news anchor in {region} coughs on live TV. She says it's 'just a tickle'. The ratings are exceptional.",
++      "choices": [
++        { "label": "Fan the flames", "effects": { "infectivity": 0.04, "awareness": 5.0 }, "result": "She's now doing a four-part series about it." },
++        { "label": "Distract the producer", "effects": { "stealth": 0.05, "awareness": -4.0 }, "result": "The weather segment goes ahead. It's sunny." },
++        { "label": "Sponsor the segment", "effects": { "cure_delay": 2.0, "awareness": 3.0 }, "result": "'This coughing report is brought to you by cough drops.'" }
++      ]
++    },
++    {
++      "id": "temperature_guns",
++      "weight": 12,
++      "conditions": { "min_awareness": 25.0 },
++      "text": "Airports in {region} now check passengers' temperatures with forehead guns. The guns are a bit wonky.",
++      "choices": [
++        { "label": "Slip through quietly", "effects": { "stealth": 0.05, "infect_random": 0.02 }, "result": "36.4. A model citizen." },
++        { "label": "Catch a flight anyway", "effects": { "infect_random": 0.03, "awareness": 4.0 }, "result": "Someone noticed a very sweaty passenger." },
++        { "label": "Break the gun", "effects": { "infectivity": 0.03, "cure_delay": 1.5 }, "result": "The guns are not much use now, are they?" }
++      ]
++    },
++    {
++      "id": "fake_cures",
++      "weight": 10,
++      "conditions": { "min_awareness": 28.0 },
++      "text": "Millions of emails in {region} are selling miracle cures, mostly from a prince.",
++      "choices": [
++        { "label": "Let the prince keep the profit", "effects": { "cure_delay": 3.0, "awareness": 3.0 }, "result": "Ten thousand people buy a very expensive nasal spray." },
++        { "label": "Block the emails", "effects": { "awareness": -4.0, "stealth": 0.03 }, "result": "Spam folder: the final frontier." },
++        { "label": "Reply to every email", "effects": { "infectivity": 0.03, "cure_delay": 2.0 }, "result": "You've been offered three castles and a Bitcoin." }
++      ]
++    },
++    {
++      "id": "minister_denial",
++      "weight": 10,
++      "conditions": { "min_awareness": 30.0 },
++      "text": "A minister in {region} has said you'll be 'gone by spring'. Spring is on its way. So are you.",
++      "choices": [
++        { "label": "Make it a bet", "effects": { "cure_delay": 3.0, "awareness": 3.0 }, "result": "The minister has lost. The minister is not apologising." },
++        { "label": "Stay low", "effects": { "stealth": 0.05 }, "result": "There's no better disguise than a confident prediction." },
++        { "label": "Take a victory lap", "effects": { "infectivity": 0.05, "awareness": 6.0 }, "result": "The spring is not very springlike." }
++      ]
++    },
++    {
++      "id": "school_closures",
++      "weight": 12,
++      "conditions": { "min_awareness": 30.0 },
++      "text": "Schools in {region} have closed. Kids are at home, parents are at home, grandparents have been called in as backup.",
++      "choices": [
++        { "label": "Visit the grandparents", "effects": { "infect_random": 0.025, "severity": -0.02 }, "result": "Grandparents: the original hosts." },
++        { "label": "Settle in at home", "effects": { "stealth": 0.04, "cold_tol": 0.06 }, "result": "Nobody can find the thermometer. Nobody can find anything." },
++        { "label": "Join the online lesson", "effects": { "infectivity": 0.03, "awareness": -3.0 }, "result": "Muted. Camera off. Still spreading." }
++      ]
++    },
++    {
++      "id": "lockdown_baking",
++      "weight": 10,
++      "conditions": { "min_awareness": 32.0 },
++      "text": "{region} is under strict lockdown, and everyone's baking sourdough. Flour is gone. The starters are alive.",
++      "choices": [
++        { "label": "Join the starter", "effects": { "stealth": 0.04, "humidity_tol": 0.08 }, "result": "A sourdough starter is also a tiny ecosystem. You fit right in." },
++        { "label": "Deliver the loaf", "effects": { "infect_random": 0.02, "cure_delay": 1.5 }, "result": "Contactless loaf delivery. Contact-full everything else." },
++        { "label": "Rise with the dough", "effects": { "infectivity": 0.03, "awareness": -3.0 }, "result": "Nobody's watching. They're all proofing." }
++      ]
++    },
++    {
++      "id": "viral_graph",
++      "weight": 9,
++      "conditions": { "min_awareness": 25.0 },
++      "text": "An epidemiologist in {region} has posted a graph. It's gone viral, which is rude.",
++      "choices": [
++        { "label": "Pretend to be the outlier", "effects": { "stealth": 0.04, "awareness": -5.0 }, "result": "A single data point can be dismissed as noise." },
++        { "label": "Steepen the curve", "effects": { "infectivity": 0.05, "awareness": 5.0 }, "result": "You're now trending in a very specific colour." },
++        { "label": "Ask for the data", "effects": { "cure_delay": 2.0, "stealth": 0.02 }, "result": "A thread of 800 replies starts debating the axes." }
++      ]
++    },
++    {
++      "id": "contact_tracing_app",
++      "weight": 10,
++      "conditions": { "min_awareness": 38.0 },
++      "text": "{region} launched a contact tracing app. Four million downloads. Three people have remembered the password.",
++      "choices": [
++        { "label": "Let it run", "effects": { "infectivity": 0.04, "stealth": 0.03 }, "result": "It's still waiting for a software update." },
++        { "label": "Crash the servers", "effects": { "cure_delay": 3.0, "awareness": 3.0 }, "result": "All four million contacts are now 'pending'." },
++        { "label": "Move to a house party", "effects": { "infect_random": 0.02, "awareness": -4.0 }, "result": "The app has no idea. Neither does the neighbour." }
++      ]
++    },
++    {
++      "id": "black_market_masks",
++      "weight": 9,
++      "conditions": { "min_awareness": 35.0 },
++      "text": "A black market for masks has opened in {region}. Quality: a bit like a tea towel with strings.",
++      "choices": [
++        { "label": "Slip through the weave", "effects": { "infectivity": 0.04, "stealth": 0.03 }, "result": "It's not even a good tea towel." },
++        { "label": "Join the queue", "effects": { "infect_random": 0.02, "awareness": 3.0 }, "result": "Forty-minute queue. No masks. Many sneezes." },
++        { "label": "Undermine the supplier", "effects": { "cure_delay": 2.5, "infectivity": 0.02 }, "result": "Everyone's panicking about a mask shortage. You're thrilled." }
++      ]
++    },
++    {
++      "id": "quarantine_hotel",
++      "weight": 9,
++      "conditions": { "min_awareness": 40.0 },
++      "text": "A quarantine hotel in {region} is housing arrivals. The ventilation is shared. The minibar is not.",
++      "choices": [
++        { "label": "Ride the ventilation", "effects": { "infect_random": 0.025, "awareness": 3.0 }, "result": "Room 304 has hundreds of neighbours." },
++        { "label": "Request room service", "effects": { "stealth": 0.04 }, "result": "Meals delivered, contactless, on a trolley." },
++        { "label": "Skip the hotel", "effects": { "infectivity": 0.04, "awareness": 4.0 }, "result": "'Quarantine' is more of a vibe than a rule." }
++      ]
++    },
++    {
++      "id": "sports_cancelled",
++      "weight": 10,
++      "conditions": { "min_awareness": 35.0 },
++      "text": "The big match in {region} has been cancelled. Fans are watching at the pub instead. It's packed.",
++      "choices": [
++        { "label": "Cheer at the pub", "effects": { "infectivity": 0.05, "awareness": 3.0 }, "result": "You scored. Everybody screamed." },
++        { "label": "Watch from the sofa", "effects": { "stealth": 0.04, "awareness": -3.0 }, "result": "Wet Sunday. Warm sofa." },
++        { "label": "Join the fan zone", "effects": { "infect_random": 0.025, "cure_delay": 1.5 }, "result": "They're meant to be in their houses. They're in the square." }
++      ]
++    },
++    {
++      "id": "press_conference",
++      "weight": 10,
++      "conditions": { "min_awareness": 42.0 },
++      "text": "A health official in {region} is holding a press conference. Charts, graphs, and a very tired face.",
++      "choices": [
++        { "label": "Cough in the back row", "effects": { "infectivity": 0.04, "awareness": 4.0 }, "result": "Three journalists are already taking notes. About you." },
++        { "label": "Rely on the tired face", "effects": { "stealth": 0.05, "cure_delay": 1.5 }, "result": "People tune out at slide fourteen." },
++        { "label": "Leak the slides", "effects": { "cure_delay": 3.0, "awareness": 5.0 }, "result": "The slides are now a hundred-page rumour." }
++      ]
++    },
++    {
++      "id": "panic_exodus",
++      "weight": 9,
++      "conditions": { "min_awareness": 45.0 },
++      "text": "People are fleeing {region}'s big cities for the countryside. They're bringing the dog. They're bringing you.",
++      "choices": [
++        { "label": "Jump in the boot", "effects": { "infect_random": 0.03, "awareness": 3.0 }, "result": "Rural hospitals are small. Roads are long." },
++        { "label": "Stay in the city", "effects": { "stealth": 0.04, "awareness": -3.0 }, "result": "The city is quiet. You're the only one there." },
++        { "label": "Hitch a lift with the dog", "effects": { "infect_random": 0.02, "stealth": 0.02 }, "result": "Dogs: good boys, great travel companions." }
++      ]
++    },
++    {
++      "id": "quarantine_fatigue",
++      "weight": 10,
++      "conditions": { "min_awareness": 50.0 },
++      "text": "People in {region} are sick of the rules. A park is hosting 'a little gathering'. Four thousand people are in attendance.",
++      "choices": [
++        { "label": "Attend the gathering", "effects": { "infectivity": 0.06, "awareness": 4.0 }, "result": "Wine, cheese, and a whole lot of you." },
++        { "label": "Skip it", "effects": { "stealth": 0.05, "awareness": -4.0 }, "result": "Self-control is a very rare form of mutation." },
++        { "label": "Spread the invite", "effects": { "infect_random": 0.03, "cure_delay": 1.5 }, "result": "Bring a friend. Bring several." }
++      ]
++    },
++    {
++      "id": "preppers",
++      "weight": 7,
++      "conditions": { "min_awareness": 55.0 },
++      "text": "Preppers in {region} are emerging from their bunkers, smug and slightly damp.",
++      "choices": [
++        { "label": "Join the bunker", "effects": {}, "gamble": { "chance": 0.5, "success": { "stealth": 0.08 }, "fail": { "awareness": 7.0, "cure_delay": -1.5 }, "success_result": "Nobody checks a bunker. Nobody can find it.", "fail_result": "Their livestream gets a million views." } },
++        { "label": "Ride the tinned beans", "effects": { "infect_random": 0.02, "humidity_tol": 0.08 }, "result": "Beans: shelf-stable, share-able." }
++      ]
++    },
++    {
++      "id": "essential_oils",
++      "weight": 8,
++      "conditions": { "min_awareness": 20.0 },
++      "text": "A lifestyle brand in {region} claims lavender oil blocks you completely. Sales are up. So are you.",
++      "choices": [
++        { "label": "Sniff the lavender", "effects": { "stealth": 0.04, "awareness": -3.0 }, "result": "Calm, relaxed, and unaware." },
++        { "label": "Ruin the batch", "effects": { "infectivity": 0.04, "awareness": 3.0 }, "result": "The scent of lavender and regret." },
++        { "label": "Invest in oil", "effects": { "cure_delay": 2.0, "stealth": 0.02 }, "result": "A very fragrant misunderstanding." }
++      ]
++    },
++    {
++      "id": "rival_flu",
++      "weight": 10,
++      "conditions": { "min_infected": 100000 },
++      "text": "A seasonal flu in {region} has noticed you're stealing its spotlight. It's sent a stiffly worded memo.",
++      "choices": [
++        { "label": "Challenge it to a duel", "effects": {}, "gamble": { "chance": 0.6, "success": { "infectivity": 0.07, "awareness": 3.0 }, "fail": { "infectivity": -0.02, "awareness": 5.0 }, "success_result": "The flu retreats. It'll be back in winter.", "fail_result": "The flu won on points. Also on branding." } },
++        { "label": "Co-infect", "effects": { "infectivity": 0.03, "severity": -0.02 }, "result": "Two for one. Nobody's checking." },
++        { "label": "Ignore the memo", "effects": { "stealth": 0.04 }, "result": "It's been read. It's filed under 'Rubbish'." }
++      ]
++    },
++    {
++      "id": "nightclub",
++      "weight": 12,
++      "conditions": { "min_infected": 250000 },
++      "text": "A nightclub in {region} has just reopened. Ten guests are symptomatic, and the DJ is sick. Everybody danced.",
++      "choices": [
++        { "label": "Go all in", "effects": {}, "gamble": { "chance": 0.55, "success": { "infect_random": 0.06, "infectivity": 0.03 }, "fail": { "awareness": 8.0, "cure_delay": -2.0 }, "success_result": "A hundred taxis and a hundred cities.", "fail_result": "Someone posted the guest list. The guest list was you." } },
++        { "label": "Slip out the back", "effects": { "stealth": 0.04, "infect_random": 0.015 }, "result": "Fire exits are a virus's red carpet." },
++        { "label": "Stay in the cloakroom", "effects": { "stealth": 0.05, "awareness": -3.0 }, "result": "Nobody finds a coat. Nobody looks." }
++      ]
++    },
++    {
++      "id": "media_nickname",
++      "weight": 10,
++      "conditions": { "min_infected": 50000 },
++      "text": "The media has finally given you a nickname. It's catchy and mildly unfair.",
++      "choices": [
++        { "label": "Embrace the nickname", "effects": { "awareness": 5.0, "infectivity": 0.04 }, "result": "It's on a T-shirt. Merchandise is coming." },
++        { "label": "Disown it", "effects": { "stealth": 0.04, "awareness": -3.0 }, "result": "You're not 'The Cough from Hell'. You're a 'seasonal visitor'." },
++        { "label": "Rebrand", "effects": { "cure_delay": 2.0, "awareness": 3.0 }, "result": "Focus-grouped to death. It doesn't help." }
++      ]
++    },
++    {
++      "id": "insurance_actuaries",
++      "weight": 8,
++      "conditions": { "min_infected": 1000000 },
++      "text": "Insurance actuaries in {region} are working overtime. Their spreadsheets are on fire.",
++      "choices": [
++        { "label": "Cause a spreadsheet crash", "effects": { "cure_delay": 3.0, "awareness": 3.0 }, "result": "Cell B7 is now a cry for help." },
++        { "label": "Raise the premiums", "effects": { "infectivity": 0.03, "stealth": 0.03 }, "result": "Everybody's too busy filing claims to notice." },
++        { "label": "Take out a policy", "effects": { "cure_delay": 1.5, "infectivity": 0.02 }, "result": "Virus insurance: covers acts of you." }
++      ]
++    },
++    {
++      "id": "market_dip",
++      "weight": 9,
++      "conditions": { "min_infected": 5000000 },
++      "text": "Stock markets are plunging. A man in {region} has bought a lot of tinned soup futures.",
++      "choices": [
++        { "label": "Ride the sell-off", "effects": { "infectivity": 0.04, "cure_delay": 3.0 }, "result": "Panic is a very efficient delivery system." },
++        { "label": "Buy the dip", "effects": { "stealth": 0.04, "awareness": -4.0 }, "result": "The soup is up 400%. Nobody is looking at you." },
++        { "label": "Short the vaccine firms", "effects": { "cure_delay": 4.0, "awareness": 4.0 }, "result": "A little speculation never hurt anyone. Probably." }
++      ]
++    },
++    {
++      "id": "field_hospital",
++      "weight": 9,
++      "conditions": { "min_infected": 3000000 },
++      "text": "A field hospital in {region} is being built in a car park. It's got excellent parking.",
++      "choices": [
++        { "label": "Cough at the ribbon cutting", "effects": { "infectivity": 0.05, "awareness": 4.0 }, "result": "Scissors, speeches, spray." },
++        { "label": "Make the tents damp", "effects": { "humidity_tol": 0.1, "stealth": 0.03 }, "result": "Tents: warm, wet, and very welcoming." },
++        { "label": "Join the queue", "effects": { "infect_random": 0.03, "awareness": 3.0 }, "result": "Everyone brought a friend and a flask of tea." }
++      ]
++    },
++    {
++      "id": "variant_naming",
++      "weight": 8,
++      "conditions": { "min_infected": 20000000 },
++      "text": "Scientists in {region} are naming a variant. They've run out of Greek letters.",
++      "choices": [
++        { "label": "Demand a classier name", "effects": { "awareness": 3.0, "infectivity": 0.04 }, "result": "They're now using Norse runes. That's a promotion." },
++        { "label": "Stay unnamed", "effects": { "stealth": 0.05 }, "result": "Names are for things people worry about." },
++        { "label": "Mutate while they argue", "effects": { "infectivity": 0.05, "cure_delay": 3.0 }, "result": "By the time they decide, you're a different one." }
++      ]
++    },
++    {
++      "id": "ceasefire",
++      "weight": 6,
++      "conditions": { "min_infected": 30000000 },
++      "text": "Two governments near {region} have agreed to a ceasefire to deal with you. They're still arguing about where to sit.",
++      "choices": [
++        { "label": "Cause a diplomatic cough", "effects": { "infect_random": 0.03, "cure_delay": 3.0 }, "result": "The negotiators are now at separate tables. In separate rooms." },
++        { "label": "Slip into the peace talks", "effects": { "infectivity": 0.05, "awareness": 4.0 }, "result": "The one thing they have in common is a runny nose." },
++        { "label": "Stay out of it", "effects": { "stealth": 0.05 }, "result": "You're a bystander. They've got bigger problems. Allegedly." }
++      ]
++    },
++    {
++      "id": "meme_main_character",
++      "weight": 8,
++      "conditions": { "min_infected": 15000000 },
++      "text": "You're the main character in every meme on earth. The dog one is gaining on you.",
++      "choices": [
++        { "label": "Make it a trend", "effects": { "awareness": 6.0, "infectivity": 0.06 }, "result": "Millions of people are doing it. It's definitely not a challenge." },
++        { "label": "Delete your account", "effects": { "awareness": -5.0, "stealth": 0.04 }, "result": "You're a legend. Legends get forgotten." },
++        { "label": "Collab with the dog", "effects": { "infectivity": 0.04, "cure_delay": 2.0 }, "result": "The dog has 40 million followers. The dog is a menace." }
++      ]
++    },
++    {
++      "id": "space_station",
++      "weight": 5,
++      "conditions": { "min_infected": 60000000 },
++      "text": "An astronaut on the space station has a cough. The space agency says it's definitely not you. The space agency looks pale.",
++      "choices": [
++        { "label": "Dock with the shuttle", "effects": { "infect_random": 0.03, "cure_delay": 4.0 }, "result": "A rocket ride. You've always wanted one." },
++        { "label": "Stay in orbit", "effects": { "stealth": 0.05, "awareness": -3.0 }, "result": "Gravity: optional. Spreading: mandatory." }
++      ]
++    },
++    {
++      "id": "lab_intern",
++      "weight": 12,
++      "conditions": { "phase": ["Detection"], "min_turn": 3 },
++      "text": "An intern at a lab in {region} has noticed something odd under the microscope. Her supervisor says it's 'definitely lens dust'.",
++      "choices": [
++        { "label": "Make it lens dust", "effects": { "cure_delay": 2.0, "stealth": 0.03 }, "result": "The supervisor doubles down. The intern gets coffee." },
++        { "label": "Wave at the microscope", "effects": { "infectivity": 0.04, "awareness": 4.0 }, "result": "She's now on a first-name basis with you." },
++        { "label": "Hide in the petri dish", "effects": { "stealth": 0.05 }, "result": "Labs are a lot more careless than they look." }
++      ]
++    },
++    {
++      "id": "grant_application",
++      "weight": 10,
++      "conditions": { "phase": ["Detection", "Research"] },
++      "text": "A research team in {region} is applying for a grant to study you. The form is 94 pages.",
++      "choices": [
++        { "label": "Lose the form", "effects": { "cure_delay": 2.5 }, "result": "It's in an inbox. Which inbox? Nobody knows." },
++        { "label": "Add a page", "effects": { "cure_delay": 2.0, "awareness": -3.0 }, "result": "Page 95: 'Please also attach the budget.'" },
++        { "label": "Fund their rivals", "effects": { "cure_delay": 1.5, "stealth": 0.03 }, "result": "They've started a feud over citations." }
++      ]
++    },
++    {
++      "id": "fridge_sandwich",
++      "weight": 9,
++      "conditions": { "phase": ["Research"] },
++      "text": "Someone in a {region} lab has left cure samples in the staff fridge, next to a sandwich. The sandwich is labelled 'Barry'.",
++      "choices": [
++        { "label": "Take Barry's sandwich", "effects": { "cure_delay": 3.0, "stealth": 0.02 }, "result": "It's gone. So are the samples." },
++        { "label": "Blame the intern", "effects": { "cure_delay": 2.0, "awareness": -3.0 }, "result": "Every lab has someone to blame. Every lab has a Barry." },
++        { "label": "Share the fridge", "effects": { "humidity_tol": 0.08, "infectivity": 0.03 }, "result": "Chilly. Not that you mind." }
++      ]
++    },
++    {
++      "id": "peer_review",
++      "weight": 10,
++      "conditions": { "phase": ["Research"] },
++      "text": "A promising cure paper is stuck in peer review. Reviewer 2 wants to 'discuss methodology'.",
++      "choices": [
++        { "label": "Back Reviewer 2", "effects": { "cure_delay": 4.0 }, "result": "Eleven rounds of revisions. A new low." },
++        { "label": "Buy Reviewer 3 a coffee", "effects": { "cure_delay": 1.5, "stealth": 0.03 }, "result": "Reviewer 3 is satisfied. Reviewer 2 is not." },
++        { "label": "Stay out of academia", "effects": { "infectivity": 0.04, "awareness": -3.0 }, "result": "You've got the opposite of tenure." }
++      ]
++    },
++    {
++      "id": "pharma_hype",
++      "weight": 9,
++      "conditions": { "phase": ["Research"] },
++      "text": "A pharmaceutical firm is hyping its 'miracle' trial results. Insiders are dumping shares like they've heard something.",
++      "choices": [
++        { "label": "Spoil the news", "effects": { "cure_delay": 3.0, "awareness": 3.0 }, "result": "The headline: 'Miracle? Not quite.'" },
++        { "label": "Buy the dip", "effects": { "stealth": 0.04, "cure_delay": 2.0 }, "result": "Another one for the portfolio." },
++        { "label": "Spread the rumour", "effects": { "infectivity": 0.04, "awareness": 4.0 }, "result": "Cure rumours. Spread rumours." }
++      ]
++    },
++    {
++      "id": "paper_retraction",
++      "weight": 9,
++      "conditions": { "phase": ["Research", "Trials"] },
++      "text": "A major cure paper has been retracted. A footnote had been copied from a cooking blog.",
++      "choices": [
++        { "label": "Savour the footnote", "effects": { "cure_delay": 4.0, "awareness": 3.0 }, "result": "Two stars: 'Needs more salt'." },
++        { "label": "Quietly fund the blog", "effects": { "cure_delay": 2.0, "stealth": 0.03 }, "result": "Sourdough, scones, and substantial doubt." },
++        { "label": "Stay out of it", "effects": { "stealth": 0.04, "infectivity": 0.02 }, "result": "The less said, the more you spread." }
++      ]
++    },
++    {
++      "id": "lab_coffee",
++      "weight": 8,
++      "conditions": { "phase": ["Research", "Trials"] },
++      "text": "The coffee machine at the main cure lab in {region} has broken. Scientists are on strike until someone fixes it.",
++      "choices": [
++        { "label": "Break the kettle too", "effects": { "cure_delay": 4.0, "awareness": 3.0 }, "result": "A decaf crisis has begun." },
++        { "label": "Bring decaf", "effects": { "cure_delay": 3.0, "stealth": 0.02 }, "result": "Nobody notices for three days. Then everyone does." },
++        { "label": "Watch the strike", "effects": { "infectivity": 0.04, "awareness": -3.0 }, "result": "Productivity is at an all-time low." }
++      ]
++    },
++    {
++      "id": "placebo_mixup",
++      "weight": 10,
++      "conditions": { "phase": ["Trials"] },
++      "text": "A trial in {region} has accidentally given everyone the placebo. It's remarkably effective at making people feel hopeful.",
++      "choices": [
++        { "label": "Keep it quiet", "effects": { "cure_delay": 4.0, "stealth": 0.03 }, "result": "The data's a mess. The hope's a bonus." },
++        { "label": "Leak the mix-up", "effects": { "cure_delay": 3.0, "awareness": 5.0 }, "result": "The headlines are cruel. So is the delay." },
++        { "label": "Join the control group", "effects": { "infectivity": 0.04, "stealth": 0.02 }, "result": "A blind trial. You're a blind spot." }
++      ]
++    },
++    {
++      "id": "side_effect_headlines",
++      "weight": 10,
++      "conditions": { "phase": ["Trials"] },
++      "text": "A tabloid in {region} claims the cure candidate causes 'extreme sleepiness and a mild hat obsession'.",
++      "choices": [
++        { "label": "Fan the hat panic", "effects": { "cure_delay": 4.0, "awareness": 3.0 }, "result": "Hat sales are up. Vaccine sales are down." },
++        { "label": "Debunk it, and ride the goodwill", "effects": { "cure_delay": -2.0, "stealth": 0.05 }, "result": "Truthfully, it was a very good hat." },
++        { "label": "Stay neutral", "effects": { "infectivity": 0.04, "awareness": -3.0 }, "result": "The hat debate rages. You rest." }
++      ]
++    },
++    {
++      "id": "volunteer_dropout",
++      "weight": 10,
++      "conditions": { "phase": ["Trials"] },
++      "text": "A third of trial volunteers in {region} have dropped out. The rest want snacks.",
++      "choices": [
++        { "label": "Cancel the snacks", "effects": { "cure_delay": 3.0, "awareness": 2.0 }, "result": "A trial runs on its stomach." },
++        { "label": "Join the volunteers", "effects": { "infect_random": 0.02, "infectivity": 0.03 }, "result": "Blinded, randomised, and thoroughly infected." },
++        { "label": "Stay out of the way", "effects": { "stealth": 0.04, "cold_tol": 0.06 }, "result": "Nobody guards the waiting room." }
++      ]
++    },
++    {
++      "id": "ethics_board",
++      "weight": 9,
++      "conditions": { "phase": ["Trials"] },
++      "text": "The ethics board in {region} is reviewing the trial. They've asked for 'one more form'.",
++      "choices": [
++        { "label": "Print the form", "effects": { "cure_delay": 3.5 }, "result": "Seven copies. Triple-sided. Stapled wrongly." },
++        { "label": "Lose the form", "effects": { "cure_delay": 4.0, "awareness": 3.0 }, "result": "It's definitely in someone's desk." },
++        { "label": "Join the board", "effects": { "stealth": 0.04, "infectivity": 0.03 }, "result": "Your comments are 'unclear'." }
++      ]
++    },
++    {
++      "id": "vial_shortage",
++      "weight": 10,
++      "conditions": { "phase": ["Trials", "Rollout"] },
++      "text": "A vial factory in {region} has run out of tiny glass tubes. A man is blowing glass by hand.",
++      "choices": [
++        { "label": "Cheer him on", "effects": { "cure_delay": 4.0 }, "result": "One vial per hour. It's artisanal." },
++        { "label": "Offer him a cough", "effects": { "infectivity": 0.04, "cure_delay": 2.5 }, "result": "Hot glass. Hot air. Slightly worse than before." },
++        { "label": "Distract the supply chain", "effects": { "cure_delay": 5.0, "awareness": 4.0 }, "result": "A delay of forty trucks." }
++      ]
++    },
++    {
++      "id": "stuck_container",
++      "weight": 10,
++      "conditions": { "phase": ["Rollout"] },
++      "text": "A container of vaccines is stuck at a port in {region}. The paperwork's in a different container.",
++      "choices": [
++        { "label": "Misfile the paperwork", "effects": { "cure_delay": 6.0, "awareness": 3.0 }, "result": "The right form. The wrong dock." },
++        { "label": "Add a customs officer", "effects": { "cure_delay": 4.0, "stealth": 0.03 }, "result": "Thorough, polite, and very slow." },
++        { "label": "Stow away in the container", "effects": { "infect_random": 0.03, "infectivity": 0.03 }, "result": "A free trip to eight countries." }
++      ]
++    },
++    {
++      "id": "vaccine_queue",
++      "weight": 10,
++      "conditions": { "phase": ["Rollout"] },
++      "text": "Vaccination centres in {region} have queues around the block. Everyone's standing very close together.",
++      "choices": [
++        { "label": "Join the queue", "effects": { "infectivity": 0.06, "awareness": 3.0 }, "result": "Eleven hours in a queue. You're patient." },
++        { "label": "Cough at the clinic", "effects": { "infect_random": 0.03, "cure_delay": 2.0 }, "result": "A kind of quality control." },
++        { "label": "Hide in the waiting room", "effects": { "stealth": 0.05, "cure_delay": 2.0 }, "result": "Waiting rooms: where good ideas go to age." }
++      ]
++    },
++    {
++      "id": "dose_dispute",
++      "weight": 9,
++      "conditions": { "phase": ["Rollout"] },
++      "text": "Two health ministries are arguing over vaccine dose spacing. Both are using spreadsheets as weapons.",
++      "choices": [
++        { "label": "Fuel the argument", "effects": { "cure_delay": 6.0, "awareness": 4.0 }, "result": "A three-week standoff over decimal points." },
++        { "label": "Take the middle ground", "effects": { "cure_delay": 3.0, "stealth": 0.03 }, "result": "Everyone's satisfied. Nobody's vaccinated." },
++        { "label": "Stay out of it", "effects": { "infectivity": 0.05, "awareness": -3.0 }, "result": "The spreadsheets are on fire. You're on holiday." }
++      ]
++    },
++    {
++      "id": "booster_confusion",
++      "weight": 8,
++      "conditions": { "phase": ["Rollout"] },
++      "text": "A booster programme in {region} is so complicated that people are guessing. Honestly, same.",
++      "choices": [
++        { "label": "Make it more confusing", "effects": { "cure_delay": 5.0, "awareness": 3.0 }, "result": "Colour-coded. Alphabetised. Incomprehensible." },
++        { "label": "Be a quiet bystander", "effects": { "stealth": 0.05 }, "result": "They're calling it 'the third thing'." },
++        { "label": "Join the queue", "effects": { "infectivity": 0.04, "infect_random": 0.015 }, "result": "You're in the wrong line. It doesn't matter." }
++      ]
++    },
++    {
++      "id": "last_variant",
++      "weight": 8,
++      "conditions": { "phase": ["Rollout"], "min_infected": 1000000 },
++      "text": "A new strain of you has appeared in {region}. Nobody told it to.",
++      "choices": [
++        { "label": "Back the new strain", "effects": {}, "gamble": { "chance": 0.6, "success": { "infectivity": 0.09, "cure_delay": 4.0 }, "fail": { "awareness": 6.0, "infectivity": -0.02 }, "success_result": "The vaccine now has a 'conditional' footnote.", "fail_result": "The new strain is shy. So is the press." } },
++        { "label": "Hide the new strain", "effects": { "stealth": 0.05, "cure_delay": 2.0 }, "result": "A branch of you, quietly branching." }
++      ]
++    },
++    {
++      "id": "monsoon",
++      "weight": 10,
++      "conditions": { "min_regions": 2 },
++      "text": "The monsoon has arrived in {region}. Everyone's indoors, damp, and suddenly close together.",
++      "choices": [
++        { "label": "Embrace the damp", "effects": { "humidity_tol": 0.1, "infectivity": 0.03 }, "result": "Humidity: finally appreciated." },
++        { "label": "Ride the umbrella", "effects": { "infect_random": 0.02, "cure_delay": 1.5 }, "result": "Umbrella queues: very, very tight." },
++        { "label": "Shelter in place", "effects": { "stealth": 0.04 }, "result": "Soggy, sheltered, and spreading." }
++      ]
++    },
++    {
++      "id": "dust_storm",
++      "weight": 8,
++      "conditions": { "min_regions": 2 },
++      "text": "A dust storm in {region} has closed the airports and filled everyone's noses.",
++      "choices": [
++        { "label": "Ride the dust", "effects": { "infect_random": 0.03 }, "result": "Dust: a free, fast, and very scratchy shuttle." },
++        { "label": "Sit it out", "effects": { "stealth": 0.04, "heat_tol": 0.06 }, "result": "Hot, dry, and under-reported." },
++        { "label": "Chase the storm", "effects": {}, "gamble": { "chance": 0.5, "success": { "infectivity": 0.07 }, "fail": { "awareness": 5.0, "cure_delay": -1.0 }, "success_result": "The storm's got nothing on you.", "fail_result": "The storm got a lot of coverage. So did you." } }
++      ]
++    },
++    {
++      "id": "harbour_fog",
++      "weight": 7,
++      "conditions": { "min_regions": 2 },
++      "text": "A thick fog has settled over a port in {region}. Ships are stuck. Sailors are bored.",
++      "choices": [
++        { "label": "Jump ship", "effects": { "infect_random": 0.025 }, "result": "A very cold, very foggy shore leave." },
++        { "label": "Hide in the fog", "effects": { "stealth": 0.05, "cold_tol": 0.06 }, "result": "If you can't see the virus, it isn't there." },
++        { "label": "Join the card game", "effects": { "infectivity": 0.04, "awareness": 2.0 }, "result": "Seven sailors, one deck. A very quick game." }
++      ]
++    },
++    {
++      "id": "snowed_in_airport",
++      "weight": 9,
++      "conditions": { "min_regions": 2 },
++      "text": "A blizzard has grounded a hub airport in {region}. Eleven thousand people are camping at Gate 14.",
++      "choices": [
++        { "label": "Camp at Gate 14", "effects": { "infectivity": 0.05, "cold_tol": 0.08 }, "result": "Eleven thousand travellers, one very sad vending machine." },
++        { "label": "Wait for the thaw", "effects": { "infect_random": 0.03, "awareness": 3.0 }, "result": "When the snow clears, so do you." },
++        { "label": "Be the missing suitcase", "effects": { "stealth": 0.05, "cure_delay": 1.5 }, "result": "Lost property. Lost cause." }
++      ]
++    },
++    {
++      "id": "heat_dome",
++      "weight": 9,
++      "conditions": { "min_regions": 3 },
++      "text": "A heat dome has trapped {region}. Everyone's indoors, with the air conditioning on recirculate.",
++      "choices": [
++        { "label": "Embrace the heat", "effects": { "heat_tol": 0.1, "infectivity": 0.02 }, "result": "Hot, sticky, and suspiciously comfortable." },
++        { "label": "Ride the AC", "effects": { "infectivity": 0.05, "awareness": 3.0 }, "result": "Recirculated air: a gift that keeps on giving." },
++        { "label": "Hide in the shade", "effects": { "stealth": 0.04, "cold_tol": 0.06 }, "result": "Shade: also a viable lifestyle." }
++      ]
++    },
++    {
++      "id": "humid_night_market",
++      "weight": 8,
++      "conditions": { "min_regions": 2 },
++      "text": "A very humid night market in {region}. Dripping, crowded, and charming.",
++      "choices": [
++        { "label": "Drip with the crowd", "effects": { "humidity_tol": 0.1, "infectivity": 0.03 }, "result": "Everyone's a little damp. So are you." },
++        { "label": "Taste the noodles", "effects": { "infect_random": 0.02, "stealth": 0.02 }, "result": "Shared chopsticks. Shared everything." },
++        { "label": "Slip into a stall", "effects": { "stealth": 0.04, "awareness": -3.0 }, "result": "The noodle man has seen everything." }
++      ]
++    },
++    {
++      "id": "fan_club",
++      "weight": 9,
++      "conditions": { "min_tier": 1 },
++      "text": "A fan club has formed for you in {region}. They call themselves 'Pathfinders'. They hand out badges.",
++      "choices": [
++        { "label": "Sign autographs", "effects": { "infectivity": 0.04, "awareness": 4.0 }, "result": "Genuinely moving. Also genuinely contagious." },
++        { "label": "Decline politely", "effects": { "stealth": 0.04 }, "result": "You're a private pathogen." },
++        { "label": "Host a meet and greet", "effects": { "infect_random": 0.03, "cure_delay": 1.5 }, "result": "They flew in from nine countries to shake your hand." }
++      ]
++    },
++    {
++      "id": "streaming_doc",
++      "weight": 8,
++      "conditions": { "min_tier": 1 },
++      "text": "A streaming service in {region} is making a documentary about you. Three hours, with dramatic cello.",
++      "choices": [
++        { "label": "Do the interview", "effects": { "awareness": 5.0, "infectivity": 0.05 }, "result": "The cello was excellent. The accuracy wasn't." },
++        { "label": "Demand a better angle", "effects": { "stealth": 0.03, "awareness": -3.0 }, "result": "They've added a second cello." },
++        { "label": "Sabotage the edit", "effects": { "cure_delay": 2.5 }, "result": "Episode three is just a loading screen." }
++      ]
++    },
++    {
++      "id": "latin_name",
++      "weight": 8,
++      "conditions": { "min_tier": 2 },
++      "text": "A professor in {region} has given you a Latin name. It's seven syllables and mostly insults.",
++      "choices": [
++        { "label": "Wear the name with pride", "effects": { "awareness": 4.0, "infectivity": 0.04 }, "result": "Everyone's pronouncing it wrong." },
++        { "label": "Sue for libel", "effects": { "stealth": 0.03, "cure_delay": 2.0 }, "result": "The case drags on for years." },
++        { "label": "Add a middle name", "effects": { "stealth": 0.04, "awareness": -3.0 }, "result": "It's now eleven syllables. Impossible to search for." }
++      ]
++    },
++    {
++      "id": "halloween_costume",
++      "weight": 7,
++      "conditions": { "min_tier": 2 },
++      "text": "You're a popular children's costume in {region}. The accuracy is questionable.",
++      "choices": [
++        { "label": "Go trick-or-treating", "effects": { "infect_random": 0.025, "awareness": 2.0 }, "result": "A very green, very spiky evening." },
++        { "label": "Photobomb the parade", "effects": { "infectivity": 0.05, "awareness": 3.0 }, "result": "The best costume wins. You win." },
++        { "label": "Stay home with the sweets", "effects": { "stealth": 0.04 }, "result": "Sugar: a surprisingly good hiding place." }
++      ]
++    },
++    {
++      "id": "apex_cult",
++      "weight": 6,
++      "conditions": { "min_tier": 3 },
++      "text": "A small religion in {region} has formed around you. They're recruiting. They have a newsletter.",
++      "choices": [
++        { "label": "Accept the worship", "effects": {}, "gamble": { "chance": 0.55, "success": { "infectivity": 0.08, "stealth": 0.04 }, "fail": { "awareness": 8.0, "cure_delay": -2.0 }, "success_result": "The newsletter is a hit. The congregation, doubly so.", "fail_result": "The newsletter went viral. Not in the good way." } },
++        { "label": "Stay a deity in the shadows", "effects": { "stealth": 0.06 }, "result": "The rarest sort of miracle: no coverage." }
++      ]
++    },
++    {
++      "id": "film_sequel",
++      "weight": 6,
++      "conditions": { "min_tier": 3 },
++      "text": "Film studios in {region} are fighting over your story. A famous actor is 'obsessed with the role'.",
++      "choices": [
++        { "label": "Take a cameo", "effects": { "awareness": 6.0, "infectivity": 0.06 }, "result": "You're in the credits. Alphabetically, last." },
++        { "label": "Demand a better script", "effects": { "cure_delay": 3.0, "stealth": 0.03 }, "result": "Eleven drafts. Zero cures." },
++        { "label": "Skip the premiere", "effects": { "stealth": 0.05, "awareness": -4.0 }, "result": "A virus never attends its own premiere." }
++      ]
+     }
+   ]
+ }
+diff --git a/scripts/content/event_deck.gd b/scripts/content/event_deck.gd
+index f338ef0..1bcedf1 100644
+--- a/scripts/content/event_deck.gd
++++ b/scripts/content/event_deck.gd
+@@ -6,11 +6,18 @@ class_name EventDeck
+ extends RefCounted
+ 
+ var events: Array = []
+-var _last_id := ""
++
++## How many times each event id has been offered THIS run (a deck lives exactly
++## as long as its Run). Every repeat multiplies the card's weight by
++## REPEAT_DECAY, so a seen card is far less likely to come back -- but it can
++## still come back if nothing else qualifies, so the deck never runs dry.
++const REPEAT_DECAY := 0.02
++var _seen: Dictionary = {}
+ 
+ 
+ func load_from_array(arr: Array) -> void:
+ 	events.clear()
++	_seen.clear()
+ 	for e in arr:
+ 		if typeof(e) == TYPE_DICTIONARY and e.has("choices"):
+ 			events.append(e)
+@@ -26,9 +33,11 @@ func draw(ctx: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+ 		if not _passes(e, ctx):
+ 			continue
+ 		var w := float(e.get("weight", 10))
+-		# Slight anti-repeat bias so you don't see the same card twice in a row.
+-		if str(e.get("id", "")) == _last_id:
+-			w *= 0.15
++		# Anti-repeat: the more often this card has already shown up this run,
++		# the less likely it is to be drawn again (so never twice in a row either).
++		var times_seen := int(_seen.get(str(e.get("id", "")), 0))
++		if times_seen > 0:
++			w *= pow(REPEAT_DECAY, float(times_seen))
+ 		if w <= 0.0:
+ 			continue
+ 		pool.append({ "event": e, "weight": w })
+@@ -45,7 +54,8 @@ func draw(ctx: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+ 			picked = entry["event"]
+ 			break
+ 
+-	_last_id = str(picked.get("id", ""))
++	var picked_id := str(picked.get("id", ""))
++	_seen[picked_id] = int(_seen.get(picked_id, 0)) + 1
+ 	return _instantiate(picked, ctx)
+ 
+ 
+diff --git a/tests/headless_sim.gd b/tests/headless_sim.gd
+index cae1223..571ad3e 100644
+--- a/tests/headless_sim.gd
++++ b/tests/headless_sim.gd
+@@ -42,6 +42,12 @@ func _initialize() -> void:
+ 	var min_score := 1.0e18
+ 	var max_score := 0.0
+ 	var causes: Dictionary = {}
++	# Event variety: how often does the same card come up twice in one run?
++	var events_sum := 0.0
++	var distinct_sum := 0.0
++	var repeats_sum := 0.0
++	var worst_repeat_sum := 0.0
++	var all_seen: Dictionary = {}
+ 
+ 	for i in range(runs):
+ 		var seed_value := i * 7919 + 13
+@@ -53,8 +59,13 @@ func _initialize() -> void:
+ 		})
+ 
+ 		var guard := 0
++		var seen: Dictionary = {}
+ 		while not r.ended and guard < MAX_TURNS:
+ 			guard += 1
++			if str(r.pending.get("kind", "event")) == "event" and str(r.pending.get("id", "")) != "":
++				var eid := str(r.pending["id"])
++				seen[eid] = int(seen.get(eid, 0)) + 1
++				all_seen[eid] = true
+ 			var count := 1
+ 			if str(r.pending.get("kind", "event")) == "upgrade":
+ 				var offers: Array = r.pending.get("offers", [])
+@@ -82,6 +93,16 @@ func _initialize() -> void:
+ 		var cause := str(r.cause)
+ 		causes[cause] = int(causes.get(cause, 0)) + 1
+ 
++		var ev_total := 0
++		var worst := 0
++		for id in seen.keys():
++			ev_total += int(seen[id])
++			worst = maxi(worst, int(seen[id]))
++		events_sum += float(ev_total)
++		distinct_sum += float(seen.size())
++		repeats_sum += float(ev_total - seen.size())
++		worst_repeat_sum += float(worst)
++
+ 	var n := float(runs)
+ 	print("turns      avg %5.1f   min %d   max %d" % [turns_sum / n, min_turns, max_turns])
+ 	print("score      avg %8.0f  min %.0f  max %.0f" % [score_sum / n, min_score, max_score])
+@@ -89,6 +110,10 @@ func _initialize() -> void:
+ 	print("deaths     avg %s" % Fmt.num(dead_sum / n))
+ 	print("regions    avg %5.1f" % (regions_sum / n))
+ 	print("cure @ end avg %5.1f%%" % (cure_sum / n))
++	print("\nevent variety (per run):")
++	print("  cards drawn  avg %5.1f   distinct %5.1f   repeats %5.1f" % [events_sum / n, distinct_sum / n, repeats_sum / n])
++	print("  most-repeated card shown avg %.2f times   (%d different cards seen overall)" % [worst_repeat_sum / n, all_seen.size()])
++
+ 	print("\nend causes:")
+ 	for k in causes.keys():
+ 		print("  %4d  %s" % [int(causes[k]), k])
