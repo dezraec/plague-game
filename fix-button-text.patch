@@ -1,0 +1,61 @@
+diff --git a/data/events.json b/data/events.json
+index 3530738..a559ec0 100644
+--- a/data/events.json
++++ b/data/events.json
+@@ -71,7 +71,7 @@
+       "conditions": { "min_awareness": 22.0 },
+       "text": "{region} has mandated masks. Everyone is wearing them over their chin, but still.",
+       "choices": [
+-        { "label": "Respect the masks, work on surfaces", "effects": { "infectivity": 0.03, "stealth": 0.04 }, "result": "Doorknobs remain undefeated." },
++        { "label": "Respect masks, work on surfaces", "effects": { "infectivity": 0.03, "stealth": 0.04 }, "result": "Doorknobs remain undefeated." },
+         { "label": "Masks are for people with plans", "effects": { "infectivity": 0.06, "awareness": 4.0 }, "result": "You ignore the mandate entirely." },
+         { "label": "Lobby to remove the mandate", "effects": { "infectivity": 0.04, "awareness": 6.0, "cure_delay": 1.0 }, "result": "Freedom, poorly understood." }
+       ]
+@@ -146,7 +146,7 @@
+       "conditions": { "phase": ["Trials", "Rollout"], "min_regions": 6 },
+       "text": "Borders are closing. A diplomat has described the situation as 'concerning but manageable', which is diplomat for 'we are losing'.",
+       "choices": [
+-        { "label": "Sneak through with aid shipments", "effects": { "infect_random": 0.015, "cure_delay": 3.0 }, "result": "Humanitarian corridors: very useful." },
++        { "label": "Sneak in with aid shipments", "effects": { "infect_random": 0.015, "cure_delay": 3.0 }, "result": "Humanitarian corridors: very useful." },
+         { "label": "Focus on the regions we have", "effects": { "infectivity": 0.06 }, "result": "Consolidate. Mutate. Repeat." },
+         { "label": "Leak a fake variant report", "effects": { "cure_delay": 6.0, "awareness": 4.0 }, "result": "Two weeks of headlines about a variant that doesn't exist." }
+       ]
+@@ -271,7 +271,7 @@
+       "conditions": { "max_turn": 14 },
+       "text": "A pharmacist in {region} has noticed cough syrup is flying off the shelves. She's making a note.",
+       "choices": [
+-        { "label": "Nudge her toward a calmer theory", "effects": { "cure_delay": 1.5, "stealth": 0.03 }, "result": "It's a bad season. Everyone agrees. Nobody checks." },
++        { "label": "Suggest a calmer theory", "effects": { "cure_delay": 1.5, "stealth": 0.03 }, "result": "It's a bad season. Everyone agrees. Nobody checks." },
+         { "label": "Cough louder", "effects": { "infectivity": 0.04, "awareness": 4.0 }, "result": "She's stopped making a note and started writing a report." },
+         { "label": "Switch to a dry cough", "effects": { "stealth": 0.05, "severity": -0.02 }, "result": "Dry coughs: so easy to blame on the air conditioning." }
+       ]
+diff --git a/data/upgrades.json b/data/upgrades.json
+index c3664aa..e72d692 100644
+--- a/data/upgrades.json
++++ b/data/upgrades.json
+@@ -49,7 +49,7 @@
+     },
+     {
+       "id": "tropical_specialist", "name": "Tropical Specialist", "tier": 1, "weight": 8, "rarity": "rare",
+-      "desc": "+0.3 heat tolerance, +0.2 humidity preference, -0.1 cold tolerance. Devastating in the tropics, useless on an iceberg.",
++      "desc": "+0.3 heat tolerance, +0.2 humidity preference, -0.1 cold tolerance. Tropics: yes. Icebergs: no.",
+       "effects": { "heat_tol": 0.30, "humidity_pref": 0.20, "cold_tol": -0.10 }
+     },
+     {
+diff --git a/scripts/ui/game.gd b/scripts/ui/game.gd
+index 3745e63..f15f5af 100644
+--- a/scripts/ui/game.gd
++++ b/scripts/ui/game.gd
+@@ -194,8 +194,10 @@ func _render_upgrades(offers: Array) -> void:
+ 	for i in range(offers.size()):
+ 		var u: Dictionary = offers[i]
+ 		var desc := str(u.get("desc", ""))
+-		if desc.length() > 74:
+-			desc = desc.substr(0, 72) + "..."
++		# The row is ~880px wide, which holds roughly 140 characters at this font
++		# size. Only trim a blurb if it would genuinely overflow.
++		if desc.length() > 105:
++			desc = desc.substr(0, 102).strip_edges() + "..."
+ 		var btn := UIKit.compact_button("%d.  %s   --   %s" % [
+ 			i + 1, str(u.get("name", "?")), desc], 13)
+ 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT

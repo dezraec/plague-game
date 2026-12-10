@@ -233,8 +233,10 @@ func _render_upgrades(offers: Array) -> void:
 	for i in range(offers.size()):
 		var u: Dictionary = offers[i]
 		var desc := str(u.get("desc", ""))
-		if desc.length() > 74:
-			desc = desc.substr(0, 72) + "..."
+		# The row is ~880px wide, which holds roughly 140 characters at this font
+		# size. Only trim a blurb if it would genuinely overflow.
+		if desc.length() > 105:
+			desc = desc.substr(0, 102).strip_edges() + "..."
 		var btn := UIKit.compact_button("%d.  %s   --   %s" % [
 			i + 1, str(u.get("name", "?")), desc], 13)
 		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT

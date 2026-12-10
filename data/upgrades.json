@@ -49,7 +49,7 @@
     },
     {
       "id": "tropical_specialist", "name": "Tropical Specialist", "tier": 1, "weight": 8, "rarity": "rare",
-      "desc": "+0.3 heat tolerance, +0.2 humidity preference, -0.1 cold tolerance. Devastating in the tropics, useless on an iceberg.",
+      "desc": "+0.3 heat tolerance, +0.2 humidity preference, -0.1 cold tolerance. Tropics: yes. Icebergs: no.",
       "effects": { "heat_tol": 0.30, "humidity_pref": 0.20, "cold_tol": -0.10 }
     },
     {

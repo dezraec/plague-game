@@ -71,7 +71,7 @@
       "conditions": { "min_awareness": 22.0 },
       "text": "{region} has mandated masks. Everyone is wearing them over their chin, but still.",
       "choices": [
-        { "label": "Respect the masks, work on surfaces", "effects": { "infectivity": 0.03, "stealth": 0.04 }, "result": "Doorknobs remain undefeated." },
+        { "label": "Respect masks, work on surfaces", "effects": { "infectivity": 0.03, "stealth": 0.04 }, "result": "Doorknobs remain undefeated." },
         { "label": "Masks are for people with plans", "effects": { "infectivity": 0.06, "awareness": 4.0 }, "result": "You ignore the mandate entirely." },
         { "label": "Lobby to remove the mandate", "effects": { "infectivity": 0.04, "awareness": 6.0, "cure_delay": 1.0 }, "result": "Freedom, poorly understood." }
       ]
@@ -146,7 +146,7 @@
       "conditions": { "phase": ["Trials", "Rollout"], "min_regions": 6 },
       "text": "Borders are closing. A diplomat has described the situation as 'concerning but manageable', which is diplomat for 'we are losing'.",
       "choices": [
-        { "label": "Sneak through with aid shipments", "effects": { "infect_random": 0.015, "cure_delay": 3.0 }, "result": "Humanitarian corridors: very useful." },
+        { "label": "Sneak in with aid shipments", "effects": { "infect_random": 0.015, "cure_delay": 3.0 }, "result": "Humanitarian corridors: very useful." },
         { "label": "Focus on the regions we have", "effects": { "infectivity": 0.06 }, "result": "Consolidate. Mutate. Repeat." },
         { "label": "Leak a fake variant report", "effects": { "cure_delay": 6.0, "awareness": 4.0 }, "result": "Two weeks of headlines about a variant that doesn't exist." }
       ]
@@ -271,7 +271,7 @@
       "conditions": { "max_turn": 14 },
       "text": "A pharmacist in {region} has noticed cough syrup is flying off the shelves. She's making a note.",
       "choices": [
-        { "label": "Nudge her toward a calmer theory", "effects": { "cure_delay": 1.5, "stealth": 0.03 }, "result": "It's a bad season. Everyone agrees. Nobody checks." },
+        { "label": "Suggest a calmer theory", "effects": { "cure_delay": 1.5, "stealth": 0.03 }, "result": "It's a bad season. Everyone agrees. Nobody checks." },
         { "label": "Cough louder", "effects": { "infectivity": 0.04, "awareness": 4.0 }, "result": "She's stopped making a note and started writing a report." },
         { "label": "Switch to a dry cough", "effects": { "stealth": 0.05, "severity": -0.02 }, "result": "Dry coughs: so easy to blame on the air conditioning." }
       ]
