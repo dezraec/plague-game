@@ -78,7 +78,36 @@ static func button(text: String, font_size := T_BODY) -> Button:
 	b.add_theme_stylebox_override("pressed", box(Color("31465f"), ACCENT, 6, 10, 6))
 	b.add_theme_stylebox_override("disabled", box(PANEL, BORDER, 6, 10, 6))
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	# Every button in the game gets the same hover swell, press squash and
+	# click blip from here, so screens never have to remember to add it.
+	b.mouse_entered.connect(_ui_hover.bind(b, true))
+	b.mouse_exited.connect(_ui_hover.bind(b, false))
+	b.button_down.connect(_ui_press.bind(b, true))
+	b.button_up.connect(_ui_press.bind(b, false))
 	return b
+
+
+static func _ui_hover(b: Control, entered: bool) -> void:
+	if b is BaseButton and (b as BaseButton).disabled:
+		return
+	_scale_to(b, 1.02 if entered else 1.0, 0.09)
+
+
+static func _ui_press(b: Control, down: bool) -> void:
+	if b is BaseButton and (b as BaseButton).disabled:
+		return
+	if down:
+		Sfx.click()
+	_scale_to(b, 0.97 if down else 1.02, 0.07)
+
+
+static func _scale_to(c: Control, target: float, dur: float) -> void:
+	if c == null or not c.is_inside_tree():
+		return
+	Motion.center_pivot(c)
+	var tw := c.create_tween()
+	tw.tween_property(c, "scale", Vector2.ONE * target, dur) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 ## Tight variant used when three evolution cards have to share one row of

@@ -48,6 +48,50 @@ func click() -> void:
 	blip(520.0, 0.04, "square", 0.7)
 
 
+## Tiny tick used when a stat chip floats off. Quiet on purpose -- these can
+## fire several times in a row.
+func pop() -> void:
+	blip(1320.0, 0.035, "sine", 0.45)
+
+
+## Two bright notes: milestone reached.
+func coin() -> void:
+	_blip_sequence([987.77, 1318.51], 0.055, "square")
+
+
+## Rising five-note run for an evolution tier-up.
+func tier_up() -> void:
+	_blip_sequence([392.0, 523.25, 659.25, 783.99, 1046.5], 0.075, "square")
+
+
+## Three flat, official notes: the cure effort moved to a new phase.
+func alarm() -> void:
+	_blip_sequence([466.16, 349.23, 466.16], 0.11, "saw")
+
+
+## Low soft thud for a gamble that went badly.
+func thud() -> void:
+	blip(110.0, 0.16, "sine", 1.3)
+
+
+## Filtered noise swell: the sound of something spreading along a route.
+func whoosh() -> void:
+	if not enabled:
+		return
+	var dur := 0.22
+	var samples := int(MIX_RATE * dur)
+	var data := PackedByteArray()
+	data.resize(samples * 2)
+	var prev := 0.0
+	for i in range(samples):
+		var t := float(i) / float(samples)
+		var env := sin(PI * t)
+		prev = lerpf(prev, randf() * 2.0 - 1.0, 0.28)
+		var v := int(clampf(prev * env * 0.34 * 32767.0, -32767.0, 32767.0))
+		data.encode_s16(i * 2, v)
+	_play(_wrap(data, MIX_RATE), 1.0)
+
+
 func _blip_sequence(freqs: Array, step: float, kind: String) -> void:
 	if not enabled:
 		return

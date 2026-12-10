@@ -12,12 +12,36 @@ var last_options: Dictionary = {}
 
 var debug_panel := false
 
+# A full-screen fade that lives above every scene (on its own CanvasLayer) so
+# scene changes read as a cut rather than a jump. Owned here because this is the
+# only script allowed to change scenes.
+var _fade: ColorRect
+var _fade_busy := false
+var _pending_path := ""
+
 
 func _ready() -> void:
 	content = ContentDatabase.new()
 	content.load_all()
 	for e in content.errors:
 		push_warning("Content: " + str(e))
+	_build_fade()
+
+
+func _build_fade() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 128
+	add_child(layer)
+
+	_fade = ColorRect.new()
+	_fade.color = Color(UIKit.BG, 1.0)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(_fade)
+
+	# The first scene fades in from black rather than appearing.
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 0.0, 0.4)
 
 
 func has_active_run() -> bool:
@@ -72,8 +96,31 @@ func retry_run() -> void:
 	start_run(opts)
 
 
+## Fade out, swap, fade back in. A call made mid-fade is queued rather than
+## dropped, so a fast double-press can never leave the player on a dead screen.
 func goto(path: String) -> void:
-	get_tree().change_scene_to_file(path)
+	if _fade == null:
+		get_tree().change_scene_to_file(path)
+		return
+	if _fade_busy:
+		_pending_path = path
+		return
+	_fade_busy = true
+	var tw := create_tween()
+	tw.tween_property(_fade, "color:a", 1.0, 0.14)
+	tw.tween_callback(func() -> void:
+		get_tree().change_scene_to_file(path))
+	tw.tween_interval(0.02)
+	tw.tween_property(_fade, "color:a", 0.0, 0.24)
+	tw.tween_callback(_on_fade_done)
+
+
+func _on_fade_done() -> void:
+	_fade_busy = false
+	if _pending_path != "":
+		var next := _pending_path
+		_pending_path = ""
+		goto(next)
 
 
 func goto_menu() -> void:

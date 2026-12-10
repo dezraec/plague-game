@@ -41,6 +41,13 @@ var peak_infected := 0.0
 var regions_ever := 0
 var meta_unlocked: Array = []
 
+# --- per-turn "what just changed" flags ------------------------------------
+# Set at the start of every world tick and reported back through choose(), so
+# the UI can celebrate / wince without having to diff state itself.
+var tier_up := false
+var new_milestones: Array = []
+var seeded_ids: Array = []
+
 
 # --- lifecycle ---------------------------------------------------------------
 
@@ -97,6 +104,9 @@ func setup(p_seed: int, db: ContentDatabase, opts: Dictionary = {}) -> void:
 	next_upgrade_turn = int(balance.get("upgrade_interval", 7))
 	peak_infected = world.total_infected()
 	regions_ever = 1
+	tier_up = false
+	new_milestones.clear()
+	seeded_ids.clear()
 	_init_climate()
 	_present_next()
 
@@ -111,35 +121,76 @@ func _init_climate() -> void:
 
 
 ## The player picked option `index` of the current card.
-## Returns { result: String, game_over: bool }.
+## Returns a small report of what happened:
+##   { result: String, game_over: bool, effects: Dictionary, gambled: String,
+##     tier_up: bool, milestones: Array, seeded: Array, cure_delta: float,
+##     infected_delta: float, dead_delta: float }
+## The UI uses this to react; nothing in the sim itself depends on it.
 func choose(index: int) -> Dictionary:
 	if ended or pending.is_empty():
-		return { "result": "", "game_over": ended }
+		return _outcome("", {}, "", 0.0, 0.0, 0.0)
 
 	var card := pending
 	pending = {}
 	var result_text := ""
+	var fx: Dictionary = {}
+	var gambled := ""
 	var kind := str(card.get("kind", "event"))
 
 	if kind == "upgrade":
 		var offers: Array = card.get("offers", [])
 		if index >= 0 and index < offers.size():
-			result_text = _take_upgrade(offers[index])
+			var u: Dictionary = offers[index]
+			fx = u.get("effects", {})
+			result_text = _take_upgrade(u)
 	else:
 		var choices: Array = card.get("choices", [])
 		if index >= 0 and index < choices.size():
-			result_text = _resolve_choice(choices[index])
+			var resolved := _resolve_choice(choices[index])
+			result_text = str(resolved.get("result", ""))
+			fx = resolved.get("effects", {})
+			gambled = str(resolved.get("gambled", ""))
 
 	last_result = result_text
 	if ended:
-		return { "result": result_text, "game_over": true }
+		return _outcome(result_text, fx, gambled, 0.0, 0.0, 0.0)
+
+	# Snapshot the numbers the juice layer animates.
+	var infected_before := world.total_infected()
+	var dead_before := world.total_dead()
+	var cure_before := cure.progress
 
 	_advance_world()
 	if ended:
-		return { "result": result_text, "game_over": true }
+		return _outcome(result_text, fx, gambled,
+			world.total_infected() - infected_before,
+			world.total_dead() - dead_before,
+			cure.progress - cure_before)
+
+	var report := _outcome(result_text, fx, gambled,
+		world.total_infected() - infected_before,
+		world.total_dead() - dead_before,
+		cure.progress - cure_before)
 
 	_present_next()
-	return { "result": result_text, "game_over": false }
+	return report
+
+
+func _outcome(result_text: String, fx: Dictionary, gambled: String,
+		infected_delta: float, dead_delta: float, cure_delta: float) -> Dictionary:
+	var out := {
+		"result": result_text,
+		"effects": fx,
+		"gambled": gambled,
+		"game_over": ended,
+		"tier_up": tier_up,
+		"milestones": new_milestones.duplicate(),
+		"seeded": seeded_ids.duplicate(),
+		"infected_delta": infected_delta,
+		"dead_delta": dead_delta,
+		"cure_delta": cure_delta,
+	}
+	return out
 
 
 # --- the month tick ----------------------------------------------------------
@@ -148,14 +199,30 @@ func _advance_world() -> void:
 	turn += 1
 	month = (month + 1) % 12
 
+	tier_up = false
+	new_milestones.clear()
+	seeded_ids.clear()
+
 	turn_report = Epidemic.step(world, virus, balance, rng, month)
 	turn_report["cure_rate"] = cure.advance(world, virus, balance)
 
 	peak_infected = maxf(peak_infected, world.total_infected())
 	regions_ever = maxi(regions_ever, world.infected_region_count())
 
+	var tier_before := virus.tier
+	var milestones_before := milestones_hit.size()
+
 	_update_tier()
 	_award_milestones()
+
+	tier_up = virus.tier > tier_before
+	for i in range(milestones_before, milestones_hit.size()):
+		new_milestones.append(str(milestones_hit[i]))
+
+	var seeded = turn_report.get("seeded_ids", [])
+	if typeof(seeded) == TYPE_ARRAY:
+		seeded_ids = seeded
+
 	headline = Headlines.generate(_ctx(), rng)
 	_check_end()
 
@@ -238,19 +305,24 @@ func _present_next() -> void:
 
 # --- card resolution ---------------------------------------------------------
 
-func _resolve_choice(c: Dictionary) -> String:
+## Returns { result, effects, gambled } -- `gambled` is "success", "fail" or ""
+## so the UI can play a jackpot or a groan without re-rolling anything.
+func _resolve_choice(c: Dictionary) -> Dictionary:
 	var result := str(c.get("result", ""))
 	var fx: Dictionary = c.get("effects", {})
+	var gambled := ""
 	if c.has("gamble"):
 		var g: Dictionary = c["gamble"]
 		if rng.randf() < float(g.get("chance", 0.5)):
 			fx = g.get("success", {})
 			result = str(g.get("success_result", result))
+			gambled = "success"
 		else:
 			fx = g.get("fail", {})
 			result = str(g.get("fail_result", result))
+			gambled = "fail"
 	_apply_effects(fx)
-	return result
+	return { "result": result, "effects": fx, "gambled": gambled }
 
 
 func _take_upgrade(u: Dictionary) -> String:

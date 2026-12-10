@@ -67,6 +67,15 @@ func _radius(scr: float) -> float:
 	return scr * _scale() * 0.95
 
 
+## Where a region's disc sits, in this control's local coordinates. The game
+## screen adds the map's own position to turn this into screen space for the
+## effects overlay. Returns (-1, -1) if the region doesn't exist.
+func region_screen_pos(id: String) -> Vector2:
+	if world == null or not world.has_region(id):
+		return Vector2(-1.0, -1.0)
+	return _to_screen(world.regions[id].map_pos)
+
+
 # --- drawing -----------------------------------------------------------------
 
 func _draw() -> void:
@@ -127,6 +136,17 @@ func _draw() -> void:
 		if r.dead_frac() > 0.001:
 			draw_circle(p + Vector2(rad * 0.62, rad * 0.62), rad * 0.22,
 				Color(0.42, 0.13, 0.28, 0.9))
+
+		# A couple of orbiting specks so a badly infected region looks alive
+		# rather than merely coloured.
+		if frac > 0.02:
+			var specks := 1 if frac < 0.5 else 3
+			for s in specks:
+				var a := _t * (0.9 + 0.35 * float(s)) + float(s) * 2.1 \
+					+ float(r.map_pos.x) * 0.03
+				var orbit := rad * (1.25 + 0.18 * sin(_t * 1.7 + float(s)))
+				draw_circle(p + Vector2(cos(a), sin(a)) * orbit,
+					maxf(1.1, 1.5 * _scale()), Color(col.lightened(0.35), 0.55))
 
 	# 4. weather markers.
 	for id in world.order:

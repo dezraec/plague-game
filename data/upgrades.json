@@ -103,6 +103,52 @@
       "id": "perfect_balance", "name": "Perfect Balance", "tier": 3, "weight": 5, "rarity": "epic",
       "desc": "+0.06 infectivity, +0.06 stealth, +0.06 severity. Everything, a little.",
       "effects": { "infectivity": 0.06, "stealth": 0.06, "severity": 0.06 }
+    },
+    {
+      "id": "droplet_nuclei", "name": "Droplet Nuclei", "tier": 1, "weight": 10, "rarity": "common",
+      "desc": "+0.05 infectivity, +0.1 humidity tolerance. You now travel in the fine mist of a good conversation.",
+      "effects": { "infectivity": 0.05, "humidity_tol": 0.10 }
+    },
+    {
+      "id": "fomite_lover", "name": "Fomite Lover", "tier": 1, "weight": 9, "rarity": "common",
+      "desc": "+0.06 infectivity, +0.04 stealth. Doorknobs, handrails, lift buttons: your loyal staff.",
+      "effects": { "infectivity": 0.06, "stealth": 0.04 }
+    },
+    {
+      "id": "quiet_carrier", "name": "Quiet Carrier", "tier": 2, "weight": 8, "rarity": "rare",
+      "desc": "+0.1 stealth, -0.04 severity. Nobody feels a thing until it is much too late.",
+      "effects": { "stealth": 0.10, "severity": -0.04 }
+    },
+    {
+      "id": "naming_rights", "name": "Naming Rights", "tier": 2, "weight": 7, "rarity": "rare",
+      "desc": "-5 awareness, +0.05 stealth. You are no longer a headline. You are a paragraph on page nine.",
+      "effects": { "awareness": -5.0, "stealth": 0.05 }
+    },
+    {
+      "id": "cold_chain", "name": "Cold Chain", "tier": 1, "weight": 8, "rarity": "common",
+      "desc": "+0.18 cold tolerance, +1.5 cure delay. The vaccines keep arriving slightly warm.",
+      "effects": { "cold_tol": 0.18, "cure_delay": 1.5 }
+    },
+    {
+      "id": "endgame", "name": "Endgame", "tier": 3, "weight": 5, "rarity": "epic",
+      "desc": "+0.14 infectivity, +8 cure delay, +10 awareness. The last, loudest, most visible push.",
+      "downside": "Everything the world has left is now pointed at you.",
+      "effects": { "infectivity": 0.14, "cure_delay": 8.0, "awareness": 10.0 }
+    },
+    {
+      "id": "spore_stage", "name": "Spore Stage", "tier": 2, "weight": 8, "rarity": "rare", "meta": true, "cost": 110,
+      "desc": "+0.2 humidity tolerance, +0.06 stealth. Damp places are no longer merely tolerated.",
+      "effects": { "humidity_tol": 0.20, "stealth": 0.06 }
+    },
+    {
+      "id": "immune_mimic", "name": "Immune Mimic", "tier": 2, "weight": 7, "rarity": "epic", "meta": true, "cost": 160,
+      "desc": "+0.09 infectivity, -4 awareness. Every antibody test comes back 'inconclusive'.",
+      "effects": { "infectivity": 0.09, "awareness": -4.0 }
+    },
+    {
+      "id": "patient_zealot", "name": "Patient Zealot", "tier": 3, "weight": 6, "rarity": "epic", "meta": true, "cost": 180,
+      "desc": "+4 cure delay, +0.06 stealth, +0.06 infectivity. Somebody in a lab is quietly on your side.",
+      "effects": { "cure_delay": 4.0, "stealth": 0.06, "infectivity": 0.06 }
     }
   ]
 }

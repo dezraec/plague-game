@@ -1,5 +1,5 @@
 {
-  "_comment": "Event deck. Conditions gate an event; weight biases the draw. Effect keys understood by Run._apply_effects: infectivity, severity, stealth, heat_tol, cold_tol, humidity_tol, humidity_pref, cure_delay, awareness, infect_random, infect_origin, kill_random.",
+  "_comment": "Event deck. Conditions gate an event; weight biases the draw. Condition keys: min_turn, max_turn, min_infected, max_infected, min_dead, max_dead, min_regions, max_regions, min_awareness, max_awareness, min_tier, max_tier, phase. Effect keys understood by Run._apply_effects: infectivity, severity, stealth, heat_tol, cold_tol, humidity_tol, humidity_pref, cure_delay, awareness, infect_random, infect_origin, kill_random. An optional 'gamble' block ({ chance, success, fail, success_result, fail_result }) turns a choice into a coin flip.",
   "events": [
     {
       "id": "first_case_blog",
@@ -1259,6 +1259,446 @@
         { "label": "Take a cameo", "effects": { "awareness": 6.0, "infectivity": 0.06 }, "result": "You're in the credits. Alphabetically, last." },
         { "label": "Demand a better script", "effects": { "cure_delay": 3.0, "stealth": 0.03 }, "result": "Eleven drafts. Zero cures." },
         { "label": "Skip the premiere", "effects": { "stealth": 0.05, "awareness": -4.0 }, "result": "A virus never attends its own premiere." }
+      ]
+    },
+    {
+      "id": "air_ambulance",
+      "weight": 12,
+      "conditions": { "min_turn": 5 },
+      "text": "An air ambulance in {region} is shuttling patients between four hospitals. The cabin is small and the air is recycled.",
+      "choices": [
+        { "label": "Ride along as a passenger", "effects": { "infect_random": 0.02, "cure_delay": 1.5 }, "result": "Four hospitals, one very tired paramedic." },
+        { "label": "Stow away in the kit bag", "effects": { "stealth": 0.04, "infectivity": 0.02 }, "result": "Nobody checks the inside of a bandage." },
+        { "label": "Haunt the waiting room", "effects": { "infectivity": 0.04, "awareness": 3.0 }, "result": "The waiting room has been waiting for you." }
+      ]
+    },
+    {
+      "id": "reality_house",
+      "weight": 10,
+      "conditions": { "min_turn": 5 },
+      "text": "A reality TV house in {region} has sealed eight contestants in one building for six weeks. The cameras are on. The windows are not.",
+      "choices": [
+        { "label": "Join the cast", "effects": { "infectivity": 0.05, "awareness": 4.0 }, "result": "You're the only contestant nobody voted out." },
+        { "label": "Ruin the finale", "effects": { "cure_delay": 3.0, "awareness": 5.0 }, "result": "The finale is now a medical drama." },
+        { "label": "Stay in the hot tub", "effects": { "stealth": 0.04, "humidity_tol": 0.08 }, "result": "Warm, wet, and permanently on camera." }
+      ]
+    },
+    {
+      "id": "cruise_ship",
+      "weight": 10,
+      "conditions": { "min_regions": 2, "min_turn": 5 },
+      "text": "A cruise ship out of {region} has 3,000 passengers, one buffet, and a captain insisting everything is fine.",
+      "choices": [
+        { "label": "Board the buffet", "effects": { "infectivity": 0.05, "awareness": 3.0 }, "result": "The tongs have been held by everyone. Everyone." },
+        { "label": "Hide in the theatre", "effects": { "stealth": 0.04, "humidity_tol": 0.06 }, "result": "Rows of seats, recirculated air, a magician." },
+        { "label": "Dock in every port", "effects": { "infect_random": 0.03, "cure_delay": 1.5 }, "result": "Eleven ports, eleven new friends." }
+      ]
+    },
+    {
+      "id": "pub_quiz",
+      "weight": 10,
+      "conditions": { "min_turn": 4 },
+      "text": "Quiz night in {region}. Six teams, one pen between them, and a plate of chips that's being passed round.",
+      "choices": [
+        { "label": "Sit with the winning team", "effects": { "infectivity": 0.04 }, "result": "They knew every answer except 'how did we get ill'." },
+        { "label": "Share the pen", "effects": { "infect_random": 0.015, "stealth": 0.02 }, "result": "Round three is a write-off. In every sense." },
+        { "label": "Answer 'a virus' for everything", "effects": { "infectivity": 0.03, "awareness": 3.0 }, "result": "Technically correct. Devastating for your secrecy." }
+      ]
+    },
+    {
+      "id": "marathon_cups",
+      "weight": 10,
+      "conditions": { "min_turn": 5 },
+      "text": "A marathon in {region}. Forty thousand runners, and a volunteer handing out water in cups that have been sorted by hand.",
+      "choices": [
+        { "label": "Get in the cups", "effects": { "infectivity": 0.05, "heat_tol": 0.05 }, "result": "Mile six is going to be memorable." },
+        { "label": "Cheer from the crowd", "effects": { "infect_random": 0.02, "awareness": 2.0 }, "result": "You're on a homemade sign. It says 'COUGH'." },
+        { "label": "Wait at the finish line", "effects": { "infect_random": 0.025, "stealth": 0.02 }, "result": "Hugs, foil blankets, and a lot of heavy breathing." }
+      ]
+    },
+    {
+      "id": "bingo_hall",
+      "weight": 9,
+      "conditions": { "min_turn": 6 },
+      "text": "A bingo hall in {region} is full. Same regulars, same seats, same dabbers, three hours a night.",
+      "choices": [
+        { "label": "Sit in the front row", "effects": { "infectivity": 0.04, "awareness": 2.0 }, "result": "Eyes down. Lungs busier." },
+        { "label": "Cling to the dabber", "effects": { "infect_random": 0.02, "stealth": 0.02 }, "result": "One dabber. Four hundred hands." },
+        { "label": "Be a quiet regular", "effects": { "stealth": 0.04 }, "result": "Nobody notices the new member of the club." }
+      ]
+    },
+    {
+      "id": "hostel_dorm",
+      "weight": 10,
+      "conditions": { "min_turn": 4 },
+      "text": "A hostel dorm in {region}: twelve bunks, one window, a fan that moves the air around at exactly the wrong time.",
+      "choices": [
+        { "label": "Take the top bunk", "effects": { "infectivity": 0.04, "infect_random": 0.015 }, "result": "Heat rises. So does everything else." },
+        { "label": "Hide in the rucksacks", "effects": { "stealth": 0.04, "cold_tol": 0.05 }, "result": "Off to the next country with someone's laundry." },
+        { "label": "Befriend the night porter", "effects": { "infect_random": 0.02, "cure_delay": 1.0 }, "result": "He works two jobs in two towns." }
+      ]
+    },
+    {
+      "id": "nursery_snot",
+      "weight": 11,
+      "conditions": { "max_turn": 18 },
+      "text": "A nursery in {region} has a strict no-illness policy and a strict no-one-has-ever-checked-that policy.",
+      "choices": [
+        { "label": "Join the sandpit", "effects": { "infectivity": 0.05 }, "result": "Shared spades, shared everything." },
+        { "label": "Go home with a toddler", "effects": { "infect_random": 0.02, "cure_delay": 1.0 }, "result": "They have two parents, two grandparents, and a childminder." },
+        { "label": "Hide in the glue sticks", "effects": { "stealth": 0.04 }, "result": "Nobody has ever cleaned the glue sticks." }
+      ]
+    },
+    {
+      "id": "school_bus",
+      "weight": 10,
+      "conditions": { "max_turn": 16 },
+      "text": "The school bus in {region} does four runs a morning with the heating on full and every window shut.",
+      "choices": [
+        { "label": "Take the back seat", "effects": { "infectivity": 0.04, "heat_tol": 0.05 }, "result": "Warm, loud, and airless." },
+        { "label": "Ride every route", "effects": { "infect_random": 0.025 }, "result": "Four runs, four suburbs, one driver." },
+        { "label": "Sit by the door", "effects": { "stealth": 0.03, "infect_random": 0.012 }, "result": "A brief blast of fresh air. Mostly not." }
+      ]
+    },
+    {
+      "id": "laundrette",
+      "weight": 8,
+      "conditions": { "max_turn": 18 },
+      "text": "A laundrette in {region}. Someone is washing a duvet. Someone else is folding pants on the table.",
+      "choices": [
+        { "label": "Cling to the drum", "effects": { "infect_random": 0.015, "humidity_tol": 0.06 }, "result": "Warm, damp, and very hard-working." },
+        { "label": "Hide in the powder drawer", "effects": { "stealth": 0.04 }, "result": "The drawer is the one part nobody empties." },
+        { "label": "Be the folding table", "effects": { "infectivity": 0.03, "awareness": 2.0 }, "result": "Every item of clothing in the district passes over you." }
+      ]
+    },
+    {
+      "id": "milk_round",
+      "weight": 8,
+      "conditions": { "max_turn": 14 },
+      "text": "A milkman in {region} does the whole street at 4 a.m., touching every gate, every bottle, every doorstep.",
+      "choices": [
+        { "label": "Ride the float", "effects": { "infect_random": 0.02 }, "result": "Four hundred doorsteps and one very cold hand." },
+        { "label": "Hide in the foil top", "effects": { "stealth": 0.04, "cold_tol": 0.06 }, "result": "Chilly, wholesome, unwatched." },
+        { "label": "Do the early shift with him", "effects": { "infectivity": 0.03, "awareness": 1.0 }, "result": "The cats of the neighbourhood are also carriers now." }
+      ]
+    },
+    {
+      "id": "parcel_locker",
+      "weight": 9,
+      "conditions": { "min_turn": 5 },
+      "text": "A parcel locker in {region} has 300 compartments and a keypad that six hundred people press every day.",
+      "choices": [
+        { "label": "Sit on the keypad", "effects": { "infectivity": 0.04 }, "result": "Press 1 for a cough. Press 2 for the same cough." },
+        { "label": "Ride in the parcel", "effects": { "infect_random": 0.02, "cure_delay": 1.0 }, "result": "Someone's new kettle is about to have a week." },
+        { "label": "Be the barcode", "effects": { "stealth": 0.04 }, "result": "Scanned six hundred times. Questioned zero." }
+      ]
+    },
+    {
+      "id": "sauna_bench",
+      "weight": 8,
+      "conditions": { "min_turn": 5 },
+      "text": "A sauna in {region} is at 90 degrees, packed, and the bench has been shared by everyone in the town's middle class.",
+      "choices": [
+        { "label": "Take the top bench", "effects": { "heat_tol": 0.1, "infectivity": 0.02 }, "result": "Hot, sweaty, and extremely sociable." },
+        { "label": "Cling to the towel", "effects": { "stealth": 0.04, "humidity_tol": 0.06 }, "result": "Nobody washes a communal towel. Nobody." },
+        { "label": "Be the cold plunge", "effects": { "cold_tol": 0.08, "infectivity": 0.02 }, "result": "Twelve people, one freezing tub, one shared opinion." }
+      ]
+    },
+    {
+      "id": "hot_tub",
+      "weight": 8,
+      "conditions": { "min_turn": 6 },
+      "text": "A hot tub in {region}. Six friends, one filter, a bottle of wine and a shared belief that filters do everything.",
+      "choices": [
+        { "label": "Bubble up", "effects": { "humidity_tol": 0.1, "infectivity": 0.03 }, "result": "The bubbles are not the only thing rising." },
+        { "label": "Get in the filter", "effects": { "stealth": 0.04 }, "result": "The filter is a lie." },
+        { "label": "Wait for the after-party", "effects": { "infect_random": 0.02, "awareness": 2.0 }, "result": "Everyone's out of the tub and into one very small kitchen." }
+      ]
+    },
+    {
+      "id": "funeral_hugs",
+      "weight": 9,
+      "conditions": { "min_dead": 80000 },
+      "text": "A funeral in {region}. Two hundred mourners, four generations of hugs, and an open flask being passed round the back row.",
+      "choices": [
+        { "label": "Attend respectfully", "effects": { "infectivity": 0.05 }, "result": "A lot of love in the room. Also you." },
+        { "label": "Hide in the order of service", "effects": { "stealth": 0.04 }, "result": "Everybody takes one home." },
+        { "label": "Sit with the wake", "effects": { "infect_random": 0.02, "awareness": 2.0 }, "result": "The wake runs until one in the morning." }
+      ]
+    },
+    {
+      "id": "new_year_countdown",
+      "weight": 10,
+      "conditions": { "min_turn": 8 },
+      "text": "New Year in {region}. A million people in one square, counting down, all facing the same direction, all shouting.",
+      "choices": [
+        { "label": "Ten, nine, eight...", "effects": { "infectivity": 0.06, "awareness": 3.0 }, "result": "Everyone got a kiss and something else." },
+        { "label": "Watch from a window", "effects": { "stealth": 0.04, "awareness": -3.0 }, "result": "Snug, unobserved, and deeply patient." },
+        { "label": "Get the trains home", "effects": { "infect_random": 0.03, "cure_delay": 1.5 }, "result": "The last train is packed with people going everywhere." }
+      ]
+    },
+    {
+      "id": "theme_park_queue",
+      "weight": 10,
+      "conditions": { "min_turn": 5 },
+      "text": "A theme park in {region}. The queue for the best ride is ninety minutes and the ropes are shoulder-width apart.",
+      "choices": [
+        { "label": "Queue anyway", "effects": { "infectivity": 0.05 }, "result": "Ninety minutes of very close company." },
+        { "label": "Do the water ride", "effects": { "humidity_tol": 0.08, "infect_random": 0.015 }, "result": "The water is shared. So are you." },
+        { "label": "Sit on the bench", "effects": { "stealth": 0.04 }, "result": "The bench: overlooked, overused, perfect." }
+      ]
+    },
+    {
+      "id": "council_chamber",
+      "weight": 9,
+      "conditions": { "min_turn": 4 },
+      "text": "A council meeting in {region} has been going for three hours in a room built for forty and containing sixty.",
+      "choices": [
+        { "label": "Sit in the public gallery", "effects": { "infectivity": 0.04, "awareness": 2.0 }, "result": "Democracy: slow, crowded, and airborne." },
+        { "label": "Be the tea trolley", "effects": { "infect_random": 0.015, "stealth": 0.02 }, "result": "Two biscuits per attendee, one virus per biscuit." },
+        { "label": "Wait in the lobby", "effects": { "stealth": 0.04 }, "result": "Nobody ever lingers in the lobby. Except everyone." }
+      ]
+    },
+    {
+      "id": "medical_conference",
+      "weight": 9,
+      "conditions": { "min_awareness": 12.0 },
+      "text": "Three thousand doctors from forty countries are at a conference in {region} to discuss 'respiratory unknowns'. Excellent catering.",
+      "choices": [
+        { "label": "Attend the keynote", "effects": { "infectivity": 0.05, "awareness": 5.0 }, "result": "They'll be discussing you from the inside." },
+        { "label": "Cough in the lift", "effects": { "infect_random": 0.03, "cure_delay": 2.0 }, "result": "Three thousand experts, forty countries, one lift." },
+        { "label": "Hide in the lanyard", "effects": { "stealth": 0.05 }, "result": "Everyone takes a lanyard home. It's tradition." }
+      ]
+    },
+    {
+      "id": "lift_pitch",
+      "weight": 8,
+      "conditions": { "min_turn": 4 },
+      "text": "A startup in {region} is having its quarterly all-hands in a conference room with the air conditioning turned off 'for focus'.",
+      "choices": [
+        { "label": "Sit in the front row", "effects": { "infectivity": 0.04 }, "result": "Nobody leaves a meeting. It's the only thing they all agree on." },
+        { "label": "Ride the lift between floors", "effects": { "infect_random": 0.015, "awareness": 2.0 }, "result": "The lift has a capacity of eight and a reality of eleven." },
+        { "label": "Be the whiteboard pen", "effects": { "stealth": 0.04 }, "result": "Every idea in this building has held this pen." }
+      ]
+    },
+    {
+      "id": "buffet_tongs",
+      "weight": 10,
+      "conditions": { "min_turn": 4 },
+      "text": "A hotel breakfast buffet in {region}. The tongs are shared. The tongs are always shared.",
+      "choices": [
+        { "label": "Get on the tongs", "effects": { "infectivity": 0.04, "infect_random": 0.012 }, "result": "Three hundred guests, one pair of tongs, zero supervision." },
+        { "label": "Hide in the cereal", "effects": { "stealth": 0.04 }, "result": "The dispenser has not been cleaned since it was installed." },
+        { "label": "Cough on the croissants", "effects": { "infectivity": 0.03, "awareness": 3.0 }, "result": "Continental breakfast, intercontinental consequences." }
+      ]
+    },
+    {
+      "id": "petting_zoo",
+      "weight": 9,
+      "conditions": { "max_turn": 16 },
+      "text": "A petting zoo in {region} is teaching children to 'wash their hands afterwards, if possible'.",
+      "choices": [
+        { "label": "Go for the goats", "effects": { "infectivity": 0.04, "awareness": 2.0 }, "result": "The goats have no regrets and no symptoms." },
+        { "label": "Lurk by the hand gel", "effects": { "stealth": 0.04 }, "result": "It's empty. It's been empty since Tuesday." },
+        { "label": "Hitch a lift in the hay", "effects": { "infect_random": 0.02, "cure_delay": 1.0 }, "result": "The hay is sold on as 'guinea pig bedding'. It travels." }
+      ]
+    },
+    {
+      "id": "dog_park",
+      "weight": 8,
+      "conditions": { "max_turn": 20 },
+      "text": "A dog park in {region}. Forty dogs, sixty owners, and a shared ball that nobody has ever considered washing.",
+      "choices": [
+        { "label": "Ride the ball", "effects": { "infect_random": 0.015, "infectivity": 0.02 }, "result": "A very enthusiastic delivery system." },
+        { "label": "Join the owner circle", "effects": { "infectivity": 0.03, "awareness": 1.0 }, "result": "Everyone here knows everyone. You will too." },
+        { "label": "Hide in the treats", "effects": { "stealth": 0.04 }, "result": "Every pocket in the park is a little larder." }
+      ]
+    },
+    {
+      "id": "office_printer",
+      "weight": 9,
+      "conditions": { "min_turn": 3, "max_turn": 20 },
+      "text": "The printer in a {region} office is jammed again. Everyone has tried to fix it. Everyone has used the same paperclip.",
+      "choices": [
+        { "label": "Jam it again", "effects": { "infectivity": 0.03, "cure_delay": 1.0 }, "result": "The queue for the printer is a queue for you." },
+        { "label": "Take the paperclip", "effects": { "infect_random": 0.012, "stealth": 0.02 }, "result": "It's been in six people's mouths. Office life is wild." },
+        { "label": "Hide in the paper tray", "effects": { "stealth": 0.04 }, "result": "Nobody has opened that tray in living memory." }
+      ]
+    },
+    {
+      "id": "secret_santa",
+      "weight": 8,
+      "conditions": { "min_turn": 6 },
+      "text": "A {region} office is doing Secret Santa. Twenty people, one hat, and a budget of five pounds each.",
+      "choices": [
+        { "label": "Draw a name", "effects": { "infectivity": 0.03, "awareness": 2.0 }, "result": "The gift is a mug. The gift is also a cough." },
+        { "label": "Be in the mince pies", "effects": { "infect_random": 0.02, "stealth": 0.02 }, "result": "Nobody washes their hands before a buffet. Nobody has ever." },
+        { "label": "Skip the party", "effects": { "stealth": 0.04 }, "result": "You are, technically, working from home." }
+      ]
+    },
+    {
+      "id": "vape_lounge",
+      "weight": 8,
+      "conditions": { "min_turn": 5 },
+      "text": "A vape lounge in {region} has a shared mouthpiece policy described by staff as 'a suggestion'.",
+      "choices": [
+        { "label": "Try every flavour", "effects": { "infectivity": 0.04, "infect_random": 0.012 }, "result": "Mango, mint, and regret." },
+        { "label": "Cling to the couch", "effects": { "stealth": 0.04 }, "result": "The couch has absorbed worse." },
+        { "label": "Blow rings", "effects": { "infectivity": 0.03, "awareness": 2.0 }, "result": "Very impressive shapes. Very visible shapes." }
+      ]
+    },
+    {
+      "id": "swimming_pool",
+      "weight": 8,
+      "conditions": { "min_turn": 4 },
+      "text": "A public pool in {region} insists the chlorine handles everything. The chlorine has been described as 'a bit low'.",
+      "choices": [
+        { "label": "Swim the lanes", "effects": { "humidity_tol": 0.06, "infect_random": 0.015 }, "result": "Everyone's out of breath and standing close at the shallow end." },
+        { "label": "Take the changing room", "effects": { "infectivity": 0.04, "humidity_tol": 0.06 }, "result": "Warm, damp, barefoot. A five-star habitat." },
+        { "label": "Cling to the lifeguard", "effects": { "stealth": 0.03, "infect_random": 0.012 }, "result": "The lifeguard meets everyone in town. Twice a week." }
+      ]
+    },
+    {
+      "id": "aircon_office",
+      "weight": 9,
+      "conditions": { "min_turn": 6 },
+      "text": "The air conditioning in a {region} office block has been broken all summer. The fix is booked for 'sometime'.",
+      "choices": [
+        { "label": "Recirculate", "effects": { "infectivity": 0.05, "awareness": 2.0 }, "result": "Four floors. One air supply. No windows that open." },
+        { "label": "Move into the server room", "effects": { "heat_tol": 0.08, "stealth": 0.03 }, "result": "Hot, dry, and visited only by three men in fleeces." },
+        { "label": "Wait in the stairwell", "effects": { "stealth": 0.04 }, "result": "The stairwell is the last place anyone exercises." }
+      ]
+    },
+    {
+      "id": "barracks",
+      "weight": 9,
+      "conditions": { "min_turn": 7 },
+      "text": "A barracks near {region} houses four hundred recruits in two dormitories with the windows painted shut.",
+      "choices": [
+        { "label": "Join the dormitory", "effects": { "infectivity": 0.05, "awareness": 3.0 }, "result": "Reveille at six, infection at seven." },
+        { "label": "Cling to the shower block", "effects": { "humidity_tol": 0.1, "infect_random": 0.015 }, "result": "Communal, warm, and permanently wet." },
+        { "label": "Hide in the kit store", "effects": { "stealth": 0.04 }, "result": "Everything in there is shared and nothing is accounted for." }
+      ]
+    },
+    {
+      "id": "statistician_thread",
+      "weight": 10,
+      "conditions": { "min_awareness": 22.0 },
+      "text": "A statistician in {region} has posted a thread explaining that the numbers 'do not appear to be going down'. It has 40,000 replies.",
+      "choices": [
+        { "label": "Argue in the replies", "effects": { "stealth": 0.04, "cure_delay": 2.0 }, "result": "The thread becomes about the definition of 'down'." },
+        { "label": "Get the account suspended", "effects": { "awareness": -5.0, "cure_delay": 1.5 }, "result": "The thread is deleted. The graphs aren't." },
+        { "label": "Post a graph of your own", "effects": { "infectivity": 0.04, "awareness": 4.0 }, "result": "Yours is better. Yours goes vertical." }
+      ]
+    },
+    {
+      "id": "weather_presenter",
+      "weight": 9,
+      "conditions": { "min_awareness": 26.0 },
+      "text": "A weather presenter in {region} has been replaced by a doctor, who is now doing the weather in terms of 'what's going round'.",
+      "choices": [
+        { "label": "Be the forecast", "effects": { "infectivity": 0.04, "awareness": 5.0 }, "result": "'Expect coughs with a chance of more coughs.'" },
+        { "label": "Keep the forecast boring", "effects": { "stealth": 0.04, "awareness": -3.0 }, "result": "Sunny intervals. Nothing else to report." },
+        { "label": "Ruin the graphics", "effects": { "cure_delay": 2.0, "awareness": 3.0 }, "result": "The map is a different map now." }
+      ]
+    },
+    {
+      "id": "influencer_mansion",
+      "weight": 9,
+      "conditions": { "min_awareness": 32.0 },
+      "text": "Eight influencers in {region} have rented a mansion to make content. The content is 'a week of us all being ill'.",
+      "choices": [
+        { "label": "Get on camera", "effects": { "infectivity": 0.05, "awareness": 4.0 }, "result": "You're monetised. You're also visible." },
+        { "label": "Stay in the ring light", "effects": { "stealth": 0.04, "infect_random": 0.015 }, "result": "The ring light reaches the whole room, every evening." },
+        { "label": "Ruin the sponsorship", "effects": { "cure_delay": 2.5, "awareness": 3.0 }, "result": "The skincare brand has pulled out. Nobody trusts a serum." }
+      ]
+    },
+    {
+      "id": "variant_fashion",
+      "weight": 8,
+      "conditions": { "min_tier": 2 },
+      "text": "Your latest variant has been described as 'this season's silhouette' in {region}. It is on a tote bag.",
+      "choices": [
+        { "label": "Wear the tote", "effects": { "awareness": 4.0, "infectivity": 0.05 }, "result": "Everyone wants one. Everyone gets one." },
+        { "label": "Go minimalist", "effects": { "stealth": 0.05, "severity": -0.02 }, "result": "Barely anything to see. Quite a lot to catch." },
+        { "label": "Collaborate with a fashion house", "effects": { "cure_delay": 3.0, "awareness": 3.0 }, "result": "The launch party is a superspreader. In a nice way." }
+      ]
+    },
+    {
+      "id": "tribute_band",
+      "weight": 8,
+      "conditions": { "min_tier": 2 },
+      "text": "A tribute band in {region} has named itself after you. They have a residency and a very committed lead singer.",
+      "choices": [
+        { "label": "Join the residency", "effects": { "infectivity": 0.05, "awareness": 3.0 }, "result": "Three hundred people, every Friday, all singing the same chorus." },
+        { "label": "Get them a tour bus", "effects": { "infect_random": 0.025, "cure_delay": 1.5 }, "result": "Twelve cities in eighteen days. The rider asks for lozenges." },
+        { "label": "Sue for the name", "effects": { "stealth": 0.04, "cure_delay": 1.5 }, "result": "They're now called 'The Original Cough'. Case pending." }
+      ]
+    },
+    {
+      "id": "tourism_slogan",
+      "weight": 7,
+      "conditions": { "min_tier": 3 },
+      "text": "{region}'s tourism board has launched a campaign: 'Come for the culture. Stay for the... actually, don't come.'",
+      "choices": [
+        { "label": "Become the attraction", "effects": { "infectivity": 0.05, "awareness": 5.0 }, "result": "Guided walks of the outbreak, forty minutes, family ticket." },
+        { "label": "Sponsor the airport ads", "effects": { "infect_random": 0.025, "awareness": 3.0 }, "result": "Arrivals only. Departures are somebody else's problem." },
+        { "label": "Let the season collapse", "effects": { "stealth": 0.05, "awareness": -4.0 }, "result": "Nobody's coming. Nobody's going. Everything stays." }
+      ]
+    },
+    {
+      "id": "plague_museum",
+      "weight": 7,
+      "conditions": { "min_tier": 3 },
+      "text": "A museum in {region} is opening an exhibition about you. The audio guide is narrated by a man who is clearly enjoying himself.",
+      "choices": [
+        { "label": "Attend the opening", "effects": { "infectivity": 0.04, "awareness": 4.0 }, "result": "A full school trip is currently in the gift shop." },
+        { "label": "Donate an exhibit", "effects": { "cure_delay": 2.5, "stealth": 0.03 }, "result": "The exhibit is labelled 'inert'. It is not." },
+        { "label": "Hide in the archives", "effects": { "stealth": 0.05 }, "result": "The archives are climate-controlled and visited twice a year." }
+      ]
+    },
+    {
+      "id": "antiviral_stockpile",
+      "weight": 10,
+      "conditions": { "phase": ["Trials"] },
+      "text": "{region} has stockpiled two million courses of an antiviral that 'ought to work'. The paperwork says 'probably'.",
+      "choices": [
+        { "label": "Spoil the batch", "effects": { "cure_delay": 5.0, "awareness": 4.0 }, "result": "Two million courses, one broken cold chain." },
+        { "label": "Resist it quietly", "effects": { "infectivity": 0.03, "stealth": 0.04 }, "result": "You're mostly unaffected. Rude, but effective." },
+        { "label": "Let them stockpile", "effects": { "cure_delay": 2.0, "infectivity": 0.02 }, "result": "It'll be in a warehouse until it expires. It always is." }
+      ]
+    },
+    {
+      "id": "mask_fashion_week",
+      "weight": 9,
+      "conditions": { "phase": ["Rollout"] },
+      "text": "Fashion week in {region} has made masks compulsory and couture. Half the front row is wearing theirs as a necklace.",
+      "choices": [
+        { "label": "Ruin the collection", "effects": { "infectivity": 0.05, "awareness": 4.0 }, "result": "The look is 'biosecurity'. The reality is not." },
+        { "label": "Sit in the back row", "effects": { "infect_random": 0.02, "stealth": 0.03 }, "result": "The back row has been breathing on each other for three hours." },
+        { "label": "Get into the goodie bags", "effects": { "infect_random": 0.025, "cure_delay": 1.5 }, "result": "Eight hundred bags, nine countries, one perfume sample." }
+      ]
+    },
+    {
+      "id": "lab_blackout",
+      "weight": 9,
+      "conditions": { "phase": ["Rollout"] },
+      "text": "A power cut has hit the main distribution lab in {region}. The freezers are holding for now. The backup generator is 'being looked at'.",
+      "choices": [
+        { "label": "Hold the door open", "effects": { "cure_delay": 6.0, "awareness": 3.0 }, "result": "The door was open for eleven minutes. It was enough." },
+        { "label": "Trip the generator", "effects": { "cure_delay": 4.0, "stealth": 0.04 }, "result": "The generator starts. The alarms don't." },
+        { "label": "Stay in the dark", "effects": { "stealth": 0.05 }, "result": "Nobody can trace a virus by torchlight." }
+      ]
+    },
+    {
+      "id": "deep_space_probe",
+      "weight": 5,
+      "conditions": { "min_infected": 80000000 },
+      "text": "A probe leaving {region} is carrying a golden record of humanity. Scientists are arguing about whether to include a sample of you.",
+      "choices": [
+        { "label": "Audition for the record", "effects": { "awareness": 5.0, "infectivity": 0.05 }, "result": "You're on the record. You're on the news about the record." },
+        { "label": "Stay off the probe", "effects": { "stealth": 0.05, "cure_delay": 2.0 }, "result": "Aliens will have to hear about you second-hand." },
+        { "label": "Hitch a ride upward", "effects": { "infect_random": 0.02, "cure_delay": 3.0 }, "result": "The launch is delayed. So, therefore, is the cure." }
       ]
     }
   ]

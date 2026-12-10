@@ -10,7 +10,12 @@ extends RefCounted
 
 static func step(world: World, virus: Virus, balance: Dictionary,
 		rng: RandomNumberGenerator, month: int) -> Dictionary:
-	var report := { "new_infections": 0.0, "new_deaths": 0.0, "regions_seeded": 0 }
+	var report := {
+		"new_infections": 0.0,
+		"new_deaths": 0.0,
+		"regions_seeded": 0,
+		"seeded_ids": [],
+	}
 
 	# 1. Weather first -- spread this turn reads this month's conditions.
 	for id in world.order:
@@ -37,7 +42,7 @@ static func step(world: World, virus: Virus, balance: Dictionary,
 			r.awareness = clampf(r.awareness + drift, 0.0, 100.0)
 
 	# 4. Jump the graph.
-	report["regions_seeded"] = _spread(world, virus, balance, rng)
+	report["regions_seeded"] = _spread(world, virus, balance, rng, report)
 	return report
 
 
@@ -77,7 +82,7 @@ static func _step_region(r: Region, v: Virus, b: Dictionary) -> Dictionary:
 ## certainty: pressure is driven by how saturated the source is, how infectious
 ## the virus is, the link type, and how well the destination suits the virus.
 static func _spread(world: World, v: Virus, b: Dictionary,
-		rng: RandomNumberGenerator) -> int:
+		rng: RandomNumberGenerator, report: Dictionary = {}) -> int:
 	var conn_mults: Dictionary = b.get("connection_multipliers", { "land": 1.0, "sea": 0.55, "air": 0.8 })
 	var pressure_scale := float(b.get("spread_pressure", 0.30))
 	var seeded := 0
@@ -104,4 +109,6 @@ static func _spread(world: World, v: Virus, b: Dictionary,
 				dst.awareness = clampf(dst.awareness + 1.5, 0.0, 100.0)
 				dst.infected_ever = true
 				seeded += 1
+				if report.has("seeded_ids"):
+					report["seeded_ids"].append(dst.id)
 	return seeded

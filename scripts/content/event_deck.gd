@@ -25,6 +25,9 @@ func load_from_array(arr: Array) -> void:
 
 ## ctx = { turn, month, infected, dead, regions, awareness, tier,
 ##         phase, phase_index, region_name }
+## Conditions understood: min_turn, max_turn, min_infected, max_infected,
+## min_dead, max_dead, min_regions, max_regions, min_awareness, max_awareness,
+## min_tier, max_tier, phase (String or Array).
 ## Returns a ready-to-render card, or {} if nothing qualifies.
 func draw(ctx: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
 	var pool: Array = []
@@ -97,7 +100,15 @@ func _passes(e: Dictionary, ctx: Dictionary) -> bool:
 		return false
 	if cond.has("max_infected") and float(ctx.get("infected", 0.0)) > float(cond["max_infected"]):
 		return false
+	if cond.has("min_dead") and float(ctx.get("dead", 0.0)) < float(cond["min_dead"]):
+		return false
+	if cond.has("max_dead") and float(ctx.get("dead", 0.0)) > float(cond["max_dead"]):
+		return false
 	if cond.has("min_regions") and int(ctx.get("regions", 0)) < int(cond["min_regions"]):
+		return false
+	if cond.has("max_regions") and int(ctx.get("regions", 0)) > int(cond["max_regions"]):
+		return false
+	if cond.has("max_tier") and int(ctx.get("tier", 0)) > int(cond["max_tier"]):
 		return false
 	if cond.has("min_awareness") and float(ctx.get("awareness", 0.0)) < float(cond["min_awareness"]):
 		return false

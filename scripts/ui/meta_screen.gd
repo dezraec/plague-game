@@ -123,7 +123,6 @@ func _buy(kind: String, id: String, cost: int, display_name: String) -> void:
 
 
 func _on_back() -> void:
-	Sfx.click()
 	GameState.goto_menu()
 
 

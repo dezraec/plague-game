@@ -79,8 +79,11 @@ scripts/
   sim/                   region, world, weather, cure, spread, virus, run,
                          scoring, headline   -- PURE, no nodes, headless-safe
   ui/                    one small script per screen + ui_kit palette helpers
+  ui/effects.gd          juice overlay: sparks, rings, floating text, flash, shake
+  ui/motion.gd           tween helpers (pop in, punch, fade, stagger, count up)
   util/fmt.gd            number formatting (1.2M, 3.4B)
 tests/headless_sim.gd    balance simulator
+tests/ui_smoke.gd        drives a full run through the real screens (needs a window)
 assets/                  drop real sprites/audio here later
 ```
 
@@ -118,12 +121,42 @@ Everything is in `data/balance.json`:
 | `score.*` | legacy scoring weights |
 | `milestones` | flat bonus list |
 
+---
+
+## Game feel (the "juice" layer)
+
+All cosmetic, all on the UI side -- the simulation never knows it exists.
+
+`Run.choose()` returns a small report (effects applied, gamble outcome, new
+regions seeded, tier-up, milestones, cure/infected/death deltas). The game screen
+turns that into:
+
+| What happened | What you see |
+|---|---|
+| Any stat change | Floating chips above the stats line (`INFECT +0.06`, `CURE DELAY`, ...) |
+| Gamble won / lost | Gold spark burst + fanfare, or red flash + shake + thud |
+| New region seeded | Expanding ring and sparks on the map, `whoosh` |
+| Cure phase change | Coloured flash, shake, alarm sting, phase toast |
+| Tier-up | Confetti from the mascot, `EVOLVED` toast, screen shake, mascot punch |
+| Milestone | Gold `MILESTONE` toast with its point value, confetti, coin sound |
+| Cure delay applied | The cure bar is knocked backwards while the fill chases it |
+
+`scripts/ui/effects.gd` is a single full-screen overlay that draws every
+transient effect (particles, rings, floating text, flash, screen shake) from
+primitives, so it needs no art. `scripts/ui/motion.gd` holds the tween helpers.
+`GameState` owns the fade between scenes; `UIKit.button()` gives every button the
+same hover swell, press squash and click blip.
+
+---
+
 ## Adding content
 
 * **Event**: append to `data/events.json`. Conditions: `min_turn`, `max_turn`,
-  `min_infected`, `max_infected`, `min_regions`, `min_awareness`,
-  `max_awareness`, `min_tier`, `phase`. `{region}` in text is replaced at draw
-  time. A choice may carry a `gamble` block instead of flat `effects`.
+  `min_infected`, `max_infected`, `min_dead`, `max_dead`, `min_regions`,
+  `max_regions`, `min_awareness`, `max_awareness`, `min_tier`, `max_tier`,
+  `phase`. `{region}` in text is replaced at draw time. A choice may carry a
+  `gamble` block (`chance`, `success`, `fail`, `success_result`,
+  `fail_result`) instead of flat `effects`.
 * **Effect keys**: `infectivity`, `severity`, `stealth`, `heat_tol`, `cold_tol`,
   `humidity_pref`, `humidity_tol`, `cure_delay`, `awareness`, `infect_random`,
   `infect_origin`, `kill_random`.

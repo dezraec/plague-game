@@ -64,7 +64,6 @@ func _row(rank: int, e: Dictionary, y: float) -> Control:
 
 
 func _on_back() -> void:
-	Sfx.click()
 	GameState.goto_menu()
 
 

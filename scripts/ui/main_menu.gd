@@ -38,6 +38,7 @@ func _build() -> void:
 	var title := UIKit.title("PLAGUE INC-ISH", 34, UIKit.ACCENT)
 	UIKit.place(title, 0, 168, 960, 42)
 	add_child(title)
+	Motion.pop_in(title, 0.86, 0.36)
 
 	var sub := UIKit.title(
 		"Plague Inc meets BitLife.  Be the virus.  Regret it.", 14, UIKit.DIM)
@@ -53,6 +54,7 @@ func _build() -> void:
 	var panel := UIKit.panel()
 	UIKit.place(panel, 250, 256, 460, 206)
 	add_child(panel)
+	Motion.pop_in(panel, 0.95, 0.3, 0.06)
 
 	var box := VBoxContainer.new()
 	box.add_theme_constant_override("separation", 6)
@@ -184,12 +186,10 @@ func _on_start() -> void:
 
 
 func _on_lab() -> void:
-	Sfx.click()
 	GameState.goto("res://scenes/meta_screen.tscn")
 
 
 func _on_scores() -> void:
-	Sfx.click()
 	GameState.goto("res://scenes/leaderboard.tscn")
 
 

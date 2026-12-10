@@ -1,7 +1,12 @@
 ## End screen: cause of death, epitaph, score breakdown, leaderboard rank and
 ## currency earned. Everything comes from GameState.last_score / last_context,
 ## filled in by GameState.finish_run() just before the scene change.
+##
+## Presentation: the title stamps in, the legacy score counts up, the rows
+## cascade, and a podium finish gets confetti. All of it is cosmetic.
 extends Control
+
+var fx: Effects
 
 
 func _ready() -> void:
@@ -39,7 +44,7 @@ func _build() -> void:
 	UIKit.place(meta, 0, 116, 960, 14)
 	add_child(meta)
 
-	var score_label := UIKit.title("LEGACY  %s" % Fmt.score(float(total)), 38, UIKit.ACCENT)
+	var score_label := UIKit.title("LEGACY  0", 38, UIKit.ACCENT)
 	UIKit.place(score_label, 0, 132, 960, 48)
 	add_child(score_label)
 
@@ -104,6 +109,36 @@ func _build() -> void:
 	UIKit.place(hint, 0, 456, 960, 14)
 	add_child(hint)
 
+	# Effects go last so confetti draws over the whole screen.
+	fx = Effects.new()
+	fx.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(fx)
+
+	_present(title, cause, epitaph, score_label, box, total, rank)
+
+
+## The staged reveal: stamp, cascade, count up, confetti if you placed.
+func _present(title: Label, cause: Label, epitaph: Label, score_label: Label,
+		box: VBoxContainer, total: int, rank: int) -> void:
+	# The title stamps down from oversized.
+	Motion.pop_in(title, 1.55, 0.34)
+	Motion.fade_in(cause, 0.3, 0.12)
+	Motion.fade_in(epitaph, 0.3, 0.22)
+
+	# Rows cascade in, then the number counts up.
+	Motion.stagger_fade(box, 0.05, 0.22)
+	Motion.count_up(score_label, 0.0, float(total), 1.0,
+		func(v: float) -> String: return "LEGACY  " + Fmt.score(v))
+
+	if rank == 1:
+		fx.confetti(Vector2(480.0, 150.0), 90, 320.0)
+		Sfx.tier_up()
+	elif rank > 0 and rank <= 3:
+		fx.confetti(Vector2(480.0, 150.0), 50, 260.0)
+		Sfx.coin()
+	else:
+		Sfx.sting()
+
 
 func _row(left: String, right: String, color: Color) -> HBoxContainer:
 	var row := HBoxContainer.new()
@@ -130,15 +165,12 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _on_retry() -> void:
-	Sfx.click()
 	GameState.retry_run()
 
 
 func _on_lab() -> void:
-	Sfx.click()
 	GameState.goto("res://scenes/meta_screen.tscn")
 
 
 func _on_menu() -> void:
-	Sfx.click()
 	GameState.goto_menu()

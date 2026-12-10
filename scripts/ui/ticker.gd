@@ -28,6 +28,11 @@ func set_text(text: String) -> void:
 		return
 	_label.text = "  " + text + _gap
 	_label.position = Vector2(maxf(size.x, 1.0), 1.0)
+	# A new headline brightens then settles, so the ticker reads as "news just
+	# landed" rather than a permanent strip of text.
+	_label.modulate = Color(1.55, 1.55, 1.45, 1.0)
+	var tw := _label.create_tween()
+	tw.tween_property(_label, "modulate", Color(1, 1, 1, 1), 0.7)
 
 
 func set_color(c: Color) -> void:
